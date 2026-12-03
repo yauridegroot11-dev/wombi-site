@@ -467,6 +467,125 @@
   .zdr h2 { margin-bottom: 10px; }
   .zdr .lede { margin-left: auto; margin-right: auto; }
   .zdr .lede a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- how it works, the app, use cases, live count ---------- */
+  .how-head, .work-head, .uses-head, .ways, .feats, .count-band {
+    text-shadow: 0 1px 2px rgba(20,17,12,0.9), 0 2px 28px rgba(20,17,12,0.85);
+  }
+  .how-head, .work-head, .uses-head { max-width: 780px; }
+  .how-head h2, .work-head h2, .uses-head h2 {
+    font-size: clamp(2.5rem, 6vw, 4.4rem);
+    color: var(--cream);
+    margin-top: 20px;
+  }
+  .how-head h2 em, .work-head h2 em, .uses-head h2 em { font-style: normal; color: var(--gold-1); }
+  .how-head .lede, .work-head .lede, .uses-head .lede {
+    margin-top: 24px; max-width: 52ch;
+    font-size: 1.1rem; line-height: 1.7;
+    color: rgba(245,240,227,0.74);
+  }
+  .ways {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px; margin-top: 56px;
+  }
+  .way { padding-top: 22px; border-top: 1px solid rgba(245,240,227,0.14); }
+  .way .n { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: var(--gold-2); }
+  .way h3 { margin-top: 12px; font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.15; color: var(--cream); }
+
+  .feats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px; margin-top: 56px;
+  }
+  .feat h3 { font-size: 1.18rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--cream); }
+  .feat h3::before {
+    content: ""; display: block; width: 28px; height: 2px;
+    background: var(--gold-2); margin-bottom: 18px;
+  }
+  .feat p { margin-top: 10px; font-size: 15.5px; color: rgba(245,240,227,0.7); }
+
+  .says {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; margin-top: 64px;
+  }
+  .say {
+    background: rgba(30,26,19,0.82);
+    border: 1px solid rgba(245,240,227,0.09);
+    border-radius: 12px;
+    padding: 26px 26px 28px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color 300ms ease, transform 400ms var(--ease-out);
+  }
+  .say:hover { border-color: rgba(224,162,48,0.45); transform: translateY(-3px); }
+  .say .eyebrow { font-size: 10.5px; }
+  .say q {
+    display: block; margin-top: 14px;
+    font-family: var(--display); font-weight: 400;
+    font-size: 1.2rem; line-height: 1.38; letter-spacing: -0.015em;
+    color: var(--cream);
+    quotes: "\201C" "\201D";
+  }
+  .say ul {
+    list-style: none; margin: 22px 0 0; padding: 18px 0 0;
+    border-top: 1px solid rgba(245,240,227,0.09);
+    display: grid; gap: 11px;
+  }
+  .say li { display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.45; color: rgba(245,240,227,0.8); }
+  .say li::before { content: "\2713"; flex: none; color: var(--gold-1); font-weight: 600; }
+
+  .uses {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; margin-top: 56px;
+  }
+  .uses .made { background: rgba(30,26,19,0.82); }
+  .made .when {
+    margin: 0 0 14px;
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-2);
+  }
+
+  .count-band { text-align: center; }
+  .count-num {
+    margin-top: 22px;
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(4.6rem, 13vw, 9.5rem);
+    line-height: 0.9; letter-spacing: -0.05em;
+    color: var(--gold-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .count-copy {
+    margin-top: 22px;
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem); letter-spacing: -0.015em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  .count-live {
+    margin-top: 16px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--taupe);
+  }
+  .count-live i {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-1);
+    box-shadow: 0 0 12px 2px rgba(250,206,92,0.55);
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+
+  @media (max-width: 900px) {
+    .ways, .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .says { grid-template-columns: 1fr; }
+    .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ways { gap: 20px; margin-top: 40px; }
+    .way h3 { font-size: 1.2rem; }
+    .feats { grid-template-columns: 1fr; gap: 26px; margin-top: 44px; }
+    .says { margin-top: 44px; }
+    .uses { grid-template-columns: 1fr; margin-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .count-live i { animation: none; }
+  }
 </style>
 
 </head>
@@ -482,6 +601,7 @@
       <span class="wordmark">Wombi</span>
     </a>
     <div class="nav-right">
+      <a href="#how" class="nav-link">How it works</a>
       <a href="/download" class="nav-link">Get the app</a>
   <a href="#waitlist" class="nav-link">Join the waitlist</a>
       <a href="https://buy.stripe.com/00w00kdsScyl8vv9JzabK06" class="btn btn-sm">Pre-order</a>
@@ -530,17 +650,95 @@
     </div>
   </div>
 
-  <!-- Why (cream) -->
-  <section class="cream-block section observe">
+  <!-- How it works -->
+  <section class="section observe" id="how">
     <div class="shell">
-      <p class="eyebrow reveal">Why we are making it</p>
-      <div class="stat-grid">
-        <div class="big-num reveal" style="--i:1">1 in 5</div>
-        <div class="reveal" style="--i:2">
-          <p class="stat-copy">of the best ideas professional writers and physicists had each day arrived while their minds were wandering, not while they were working. Those were also the ideas most likely to feel like an aha moment.</p>
-          <p class="stat-src">Gable, Hopper &amp; Schooler, <i>Psychological Science</i>, 2019</p>
+      <div class="how-head">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 class="reveal" style="--i:1">Press. Speak. <em>Done.</em></h2>
+        <p class="lede reveal" style="--i:2">Press once and talk. Press again and it is saved. There is no wake word, and it is never listening unless you pressed it.</p>
+      </div>
+      <div class="ways">
+        <div class="way reveal" style="--i:3"><span class="n">01</span><h3>On your wrist</h3></div>
+        <div class="way reveal" style="--i:4"><span class="n">02</span><h3>Around your neck</h3></div>
+        <div class="way reveal" style="--i:5"><span class="n">03</span><h3>In your hand</h3></div>
+        <div class="way reveal" style="--i:6"><span class="n">04</span><h3>The size of a quarter</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What the app does -->
+  <section class="section observe" id="what-it-does">
+    <div class="shell">
+      <div class="work-head">
+        <p class="eyebrow reveal">The app</p>
+        <h2 class="reveal" style="--i:1">Then Wombi <em>gets to work.</em></h2>
+        <p class="lede reveal" style="--i:2">What you say is transcribed, split into separate ideas and filed where it belongs. Your own words are always kept, exactly as you said them.</p>
+      </div>
+      <div class="feats">
+        <div class="feat reveal" style="--i:3"><h3>Sorted by project</h3><p>Every idea filed to the book, song or business it belongs to.</p></div>
+        <div class="feat reveal" style="--i:4"><h3>Insights on your ideas</h3><p>Patterns and connections across your ideas and thinking.</p></div>
+        <div class="feat reveal" style="--i:5"><h3>Research, done for you</h3><p>Everything you need to bring an idea to life.</p></div>
+        <div class="feat reveal" style="--i:6"><h3>Creative community</h3><p>Share ideas and build on each other's.</p></div>
+      </div>
+      <div class="says">
+        <div class="say reveal" style="--i:2">
+          <p class="eyebrow">Speaking to Wombi</p>
+          <q>Add a 3D video to the pitch deck.</q>
+          <ul>
+            <li>Filed to Pitch Deck</li>
+            <li>Claude builds the 3D animation</li>
+            <li>Added to slide 7 of your deck</li>
+          </ul>
+        </div>
+        <div class="say reveal" style="--i:3">
+          <p class="eyebrow">Speaking to Wombi</p>
+          <q>Chorus line: paper boats in the rain... what rhymes?</q>
+          <ul>
+            <li>Filed to Song</li>
+            <li>Found rhymes for &ldquo;rain&rdquo;</li>
+            <li>Added to the chorus in your lyrics</li>
+          </ul>
+        </div>
+        <div class="say reveal" style="--i:4">
+          <p class="eyebrow">Speaking to Wombi</p>
+          <q>Opening scene: two strangers at a diner, 3am...</q>
+          <ul>
+            <li>Filed to Screenplay</li>
+            <li>Formatted as a screenplay</li>
+            <li>Added to Act 1 of your draft</li>
+          </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Use cases -->
+  <section class="section observe" id="uses">
+    <div class="shell">
+      <div class="uses-head">
+        <p class="eyebrow reveal">What you can do with it</p>
+        <h2 class="reveal" style="--i:1">You talk. <em>It takes care of the rest.</em></h2>
+        <p class="lede reveal" style="--i:2">Less to hold in your head, so you can be where you are.</p>
+      </div>
+      <div class="uses">
+        <div class="made reveal" style="--i:3"><p class="when">On a run</p><h3>Catch the idea mid stride</h3><p>The hook for your next post arrives at mile three. Press, say it, keep running. It is in the right project before you are home.</p></div>
+        <div class="made reveal" style="--i:4"><p class="when">Just woke up</p><h3>Keep the dream</h3><p>Half asleep, say what you saw. By breakfast it is written down, dated and waiting for you.</p></div>
+        <div class="made reveal" style="--i:5"><p class="when">On a walk</p><h3>Come back to a first draft</h3><p>Talk through the essay, the email or the prompt. With Wombi connected to Claude, a first draft is ready by the time you are back at your desk.</p></div>
+        <div class="made reveal" style="--i:6"><p class="when">Out with friends</p><h3>Remember the people</h3><p>Mention someone and Wombi remembers them: who they are, what you talked about, and what you said you would do.</p></div>
+        <div class="made reveal" style="--i:7"><p class="when">In the moment</p><h3>Say it now, send it later</h3><p>Words for someone you love, said while you feel them. Wombi keeps them and reminds you to send them.</p></div>
+        <div class="made reveal" style="--i:8"><p class="when">Every morning</p><h3>Your day, sorted</h3><p>Everything you said needs doing becomes a task, gathered into one short list for today.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideas captured, live -->
+  <section class="section observe count-band" id="so-far">
+    <div class="shell">
+      <p class="eyebrow reveal">So far</p>
+      <div class="count-num reveal" style="--i:1" id="ideas-count">600+</div>
+      <p class="count-copy reveal" style="--i:2">thoughts and ideas captured by Wombi</p>
+      <p class="count-live reveal" style="--i:3"><i aria-hidden="true"></i>Live from the app</p>
     </div>
   </section>
 
@@ -996,6 +1194,37 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* Live "ideas captured" count from the public `stats` edge function
+   (totals only, cached 60s). Falls back to the static 600+ if it fails. */
+(() => {
+  const el = document.getElementById('ideas-count');
+  if (!el) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('en-US');
+  let target = null, seen = false;
+  const run = () => {
+    if (target == null || !seen || el.dataset.done) return;
+    el.dataset.done = 1;
+    if (reduced) { el.textContent = fmt(target); return; }
+    const t0 = performance.now(), dur = 1600;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  fetch('https://lxsvgadyswifsnhcbayq.supabase.co/functions/v1/stats')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { if (typeof d.ideas === 'number' && d.ideas > 0) { target = d.ideas; run(); } })
+    .catch(() => {});
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) { seen = true; obs.disconnect(); run(); }
+  }, { threshold: 0.4 }).observe(el);
 })();
 </script>
 
