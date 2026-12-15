@@ -70,7 +70,7 @@
 
 <p class="eyebrow in">Privacy policy</p>
 <h1 class="in d1">Your ideas are <em>yours.</em></h1>
-<p class="lede in d2">Wombi is made by Astralis LLC in Melbourne, Florida. This policy covers the Wombi app and the website wombi.store. It says what we collect, why, who else handles it, and how to have it deleted. Last updated 14 November 2026.</p>
+<p class="lede in d2">Wombi is made by Astralis LLC in Melbourne, Florida. This policy covers the Wombi app and the website wombi.store. It says what we collect, why, who else handles it, and how to have it deleted. Last updated 15 December 2026.</p>
 <div class="terms in d2">
   <h2>1. The short version</h2>
   <p>You use Wombi to capture what is on your mind, so what you put in is personal. We collect what the app needs to work and nothing for advertising. Your data is never sold and never used for ads. You can have all of it deleted at any time.</p>
@@ -81,48 +81,69 @@
     <li><b>What you record or type.</b> Voice recordings, the transcripts made from them, and the notes, tasks, projects, drafts and summaries Wombi builds from them.</li>
     <li><b>People you mention.</b> When you talk about someone, Wombi can save their name and details you share, such as how you met, where they live or their birthday. If you import a WhatsApp chat export, Wombi saves names, handles and how often and when you messaged, never the text of the messages.</li>
     <li><b>Feelings and personal reflections</b>, if you use those features: mood, energy, what a feeling was about and what helped, dreams, and your answers to questions about yourself. These are used only to show you your own patterns.</li>
+    <li><b>Health data from a ring or tracker</b>, only if you connect one. From a smart ring connected to the app: heart rate, heart rate variability, blood oxygen, skin temperature, steps, distance, calories, and the sleep, recovery and activity scores we work out from them. If you connect Oura, Whoop, Fitbit or Apple Health, the same kinds of numbers come from there. See section 4.</li>
+    <li><b>Photos, contacts and calendar</b>, only when you choose to use them. A photo you add to a note is stored with that note. From your contacts we take only the people you pick. Your phone's calendar is read on your phone to show your day.</li>
+    <li><b>Email and calendar accounts</b>, only if you connect Google or Microsoft, to do what you ask of them. You can disconnect them at any time.</li>
+    <li><b>Posts and comments</b>, if you choose to share a note in the app's public feed. Anyone using Wombi can see those.</li>
+    <li><b>Problem reports.</b> When something in the app fails, we receive the error, the app version and the type of phone, never what you said or wrote. You can switch this off in Settings &gt; Privacy.</li>
     <li><b>When and where you captured something.</b> The time, time zone, language and type of device. Your location only if you allow it, so you can find ideas by place later. Saying no does not stop anything else from working.</li>
   </ul>
 
   <h2>3. Your recordings</h2>
   <p>A recording is uploaded so it can be turned into text. We keep the transcript, because that is your note. We also keep the recording itself, compressed and stored with your account, so you can listen back to it on the note it became. You can switch this off at any time in Settings &gt; Privacy &gt; Keep recordings: from then on the audio is deleted as soon as the transcript is saved. Deleting your account deletes all of your recordings.</p>
 
-  <h2>4. What the website collects</h2>
+  <h2 id="health">4. Your health data</h2>
+  <p>Health data gets stricter rules than anything else here.</p>
+  <ul>
+    <li><b>What it is for.</b> Only to show you your own sleep, recovery, activity and trends in the app.</li>
+    <li><b>Who sees it.</b> Only you see it in the app. What we can reach as the developer, and when, is in section 7. It is never sold, never used for advertising, never shared with insurers, employers or data brokers, and never part of anything you post.</li>
+    <li><b>AI.</b> The numbers from your ring or tracker are not sent to any AI company. The scores are worked out by our own code.</li>
+    <li><b>Where it is.</b> In your account in our database, hosted by Supabase.</li>
+    <li><b>Stopping.</b> Forget the ring or disconnect the tracker in the app and no new data comes in. Disconnecting Oura, Whoop or Fitbit also removes their days from Wombi. To have ring data removed while keeping your account, write to us. Deleting your account deletes all of it.</li>
+  </ul>
+  <p>Wombi is not a medical device. Its numbers are for your own interest and are not for diagnosing or treating anything. Talk to a doctor about your health.</p>
+
+  <h2>5. What the website collects</h2>
   <ul>
     <li><b>Waitlist.</b> Your email address, when and where on the site you signed up, and basic browser information. We send you a confirmation email and, if you confirm, occasional updates. Every email has an unsubscribe link.</li>
     <li><b>Pre-orders.</b> Payment is handled by Stripe. We receive your email address and the order. We never see or store your card number.</li>
     <li><b>Tester applications and feedback forms.</b> What you choose to write in them, such as your name, email and answers.</li>
   </ul>
 
-  <h2 id="who-else">5. Who else handles your data</h2>
+  <h2 id="who-else">6. Who else handles your data</h2>
   <p>We use a small number of services to run Wombi. They process your data only to do their job for us.</p>
   <ul>
     <li><b>Supabase</b> hosts the database, sign-in and file storage.</li>
     <li><b>Groq</b> turns recordings into text and runs the AI that organizes your notes. Your recordings and text are sent to it for that purpose, under zero data retention: Groq does not keep them once it has answered and does not use them to train models.</li>
+    <li><b>Anthropic</b> (Claude) writes the pages that bring your notes together and helps with some writing and other things you ask for. The notes it needs for that are sent to it. Anthropic does not use them to train models, and normally deletes them within 30 days.</li>
+    <li><b>OpenRouter</b> passes text to an AI model for search, and when Groq is too busy. We only allow models that keep nothing and do not train on it.</li>
+    <li><b>TypeSafe</b> answers short questions about a recording's text, such as which folder it belongs in.</li>
+    <li><b>fal.ai</b> makes a picture or a song when you ask for one, from the description you give.</li>
+    <li><b>Expo</b>, with Apple and Google, delivers notifications to your phone and app updates.</li>
     <li><b>Stripe</b> processes pre-order payments.</li>
     <li><b>Resend</b> sends our emails.</li>
   </ul>
   <p>If you add your own key for another AI provider in the app, your text goes to that provider instead. If you connect Wombi to another tool, such as Claude, that tool can read your notes, people and tasks through the connection you set up. You can disconnect it at any time.</p>
 
-  <h2>6. What we can see</h2>
+  <h2>7. What we can see</h2>
   <p>Your data is stored in Wombi's database, and as the developer we have administrator access to it. We do not read, listen to or share your notes. We open your account only when you ask us to fix a problem, and we tell you what we looked at. What we do look at is activity counts, such as how often the app is used and which features, so we can see what works.</p>
 
-  <h2>7. How long we keep it</h2>
-  <p>Your notes stay until you delete them. Deleted notes sit in the trash for 30 days so you can restore them, then they are removed for good. Waitlist addresses stay until you unsubscribe or ask us to remove them. Pre-order records are kept as long as the law requires for payments and refunds.</p>
+  <h2>8. How long we keep it</h2>
+  <p>Your notes and health data stay until you delete them or your account. Deleted notes sit in the trash for 30 days so you can restore them, then they are removed for good. Waitlist addresses stay until you unsubscribe or ask us to remove them. Pre-order records are kept as long as the law requires for payments and refunds.</p>
 
-  <h2>8. Deleting your data and your other choices</h2>
-  <p>You can delete your account and everything in it from inside the Wombi app at any time. If you would rather we do it, email <a href="mailto:hello@wombi.store">hello@wombi.store</a> from the address on your account and we will delete it within seven days. You can also ask us for a copy of your data, or to correct it. You can turn off location and microphone access at any time in your phone's settings.</p>
+  <h2 id="delete">9. Deleting your data and your other choices</h2>
+  <p>You can delete your account and everything in it from inside the Wombi app at any time. If you would rather we do it, email <a href="mailto:hello@wombi.store">hello@wombi.store</a> from the address on your account and we will delete it within seven days. The steps are on <a href="/delete-account.html">Delete your account</a>. You can also ask us for a copy of your data, or to correct it. You can turn off location and microphone access at any time in your phone's settings.</p>
 
-  <h2>9. Keeping it safe</h2>
+  <h2>10. Keeping it safe</h2>
   <p>Data travels over encrypted connections, and access to the database is restricted. No system is perfectly secure, so if something ever goes wrong we will tell the people affected.</p>
 
-  <h2>10. Children</h2>
+  <h2>11. Children</h2>
   <p>Wombi is not meant for children under 13, and we do not knowingly collect their data. If you believe a child has given us information, email us and we will delete it.</p>
 
-  <h2>11. Changes</h2>
+  <h2>12. Changes</h2>
   <p>If this policy changes in a way that matters, we will update the date above and tell you in the app or by email before the change applies.</p>
 
-  <h2>12. Questions</h2>
+  <h2>13. Questions</h2>
   <p>Write to <a href="mailto:hello@wombi.store">hello@wombi.store</a>. You will hear back from Yauri, the founder.</p>
 
   <div class="rule"></div>
