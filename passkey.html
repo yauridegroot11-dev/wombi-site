@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Wombi</title>
+<meta name="robots" content="noindex">
+<!-- Passkey sign-in for the Mac app (Yauri, 2026-12-23). Wombi's passkeys
+     belong to wombi.store, and a browser only uses them on wombi.store, so the
+     Mac app opens this page in Apple's sign-in sheet (WebWindow.swift). The
+     same passkey as on the phone answers here; the session goes back as
+     wombi-mac://auth-callback#…, which the sheet hands to Wombi. Opened any
+     other way, the app drops a sign-in that did not come from its own sheet.
+     Nothing is kept here; no referrer is sent. -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#14110C">
+<style>
+  html { color-scheme:dark; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#14110C; color:#F5F0E3;
+    font-family:"Inter",ui-sans-serif,system-ui,sans-serif; font-size:17px;
+    background-image: radial-gradient(90% 60% at 80% 0%, rgba(224,162,48,0.14), transparent 60%); }
+  .box { text-align:center; padding:24px; max-width:380px; }
+  .box img { width:56px; height:auto; }
+  p { margin:16px 0 0; color:#A3988A; line-height:1.5; }
+  button { margin-top:20px; font:600 16px "Poppins","Helvetica Neue",Arial,sans-serif; color:#14110C; border:0; cursor:pointer;
+    background:linear-gradient(180deg,#FACE5C,#E0A230); border-radius:6px; padding:14px 22px; }
+  button:focus-visible { outline:2px solid #F5F0E3; outline-offset:3px; }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="/icon-192.png" alt="Wombi">
+  <p id="say" role="status">Signing in to Wombi…</p>
+  <button id="go" type="button" hidden>Sign in with a passkey</button>
+</div>
+<script>
+  (function () {
+    var AUTH = 'https://lxsvgadyswifsnhcbayq.supabase.co/auth/v1/passkeys/authentication/';
+    var KEY = 'sb_publishable_5gG_hfA0AkxSuhH0QEWzPQ_r3KgZVEG';
+    var say = document.getElementById('say');
+    var go = document.getElementById('go');
+
+    function bytes(s) {
+      var b = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+      return Uint8Array.from(b, function (c) { return c.charCodeAt(0); });
+    }
+    function text(buf) {
+      var s = '';
+      new Uint8Array(buf).forEach(function (n) { s += String.fromCharCode(n); });
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    async function ask(step, body) {
+      var res = await fetch(AUTH + step, {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', 'X-Supabase-Api-Version': '2024-01-01' },
+        body: JSON.stringify(body)
+      });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw Object.assign(new Error(out.msg || out.message || 'refused'), { code: out.error_code || out.code });
+      return out;
+    }
+    function words(e) {
+      if (/credential[ _]not[ _]found/i.test(e.code + ' ' + e.message)) return 'That passkey is not on a Wombi account any more. Close this and sign in another way.';
+      // A cancel, a passkey that is not on this Mac, and a browser that wants
+      // a click first all arrive as NotAllowedError.
+      if (e.name === 'NotAllowedError' || e.name === 'AbortError') return 'Use the passkey you made for Wombi on your iPhone.';
+      return 'That did not go through. Try again.';
+    }
+    async function signIn() {
+      go.hidden = true;
+      say.textContent = 'Signing in to Wombi…';
+      try {
+        var start = await ask('options', {});
+        var o = start.options;
+        var c = await navigator.credentials.get({ publicKey: {
+          challenge: bytes(o.challenge),
+          timeout: o.timeout,
+          rpId: o.rpId || 'wombi.store',
+          userVerification: o.userVerification,
+          allowCredentials: (o.allowCredentials || []).map(function (d) {
+            return Object.assign({}, d, { type: 'public-key', id: bytes(d.id) });
+          })
+        } });
+        var r = c.response;
+        var s = await ask('verify', { challenge_id: start.challenge_id, credential: {
+          id: c.id, rawId: text(c.rawId), type: c.type,
+          authenticatorAttachment: c.authenticatorAttachment || undefined,
+          clientExtensionResults: c.getClientExtensionResults(),
+          response: {
+            clientDataJSON: text(r.clientDataJSON),
+            authenticatorData: text(r.authenticatorData),
+            signature: text(r.signature),
+            userHandle: r.userHandle ? text(r.userHandle) : undefined
+          }
+        } });
+        if (!s.access_token || !s.refresh_token) throw new Error('no session');
+        say.textContent = 'You are signed in. Back to Wombi…';
+        window.location.replace('wombi-mac://auth-callback#' + new URLSearchParams({
+          access_token: s.access_token, refresh_token: s.refresh_token, expires_in: String(s.expires_in || 3600)
+        }));
+      } catch (e) {
+        say.textContent = words(e);
+        go.hidden = false;
+      }
+    }
+
+    if (!window.PublicKeyCredential) {
+      say.textContent = 'This browser cannot use passkeys. Close this and sign in another way.';
+      return;
+    }
+    go.addEventListener('click', signIn);
+    signIn();
+  })();
+</script>
+</body>
+</html>
