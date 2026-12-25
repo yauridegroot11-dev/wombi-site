@@ -586,6 +586,92 @@
   @media (prefers-reduced-motion: reduce) {
     .count-live i { animation: none; }
   }
+
+  /* ---------- the ring ---------- */
+  #ring { padding-block: clamp(72px, 10vw, 130px); }
+  .ring-grid {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 56px); align-items: center;
+  }
+  .ring-copy { text-shadow: 0 1px 2px rgba(20,17,12,0.9), 0 2px 28px rgba(20,17,12,0.85); }
+  .ring-copy h2 { font-size: clamp(2.5rem, 6vw, 4.4rem); color: var(--cream); margin-top: 20px; }
+  .ring-copy h2 em { font-style: normal; color: var(--gold-1); }
+  .ring-copy .lede { margin-top: 24px; max-width: 44ch; font-size: 1.1rem; line-height: 1.7; color: rgba(245,240,227,0.74); }
+  .ring-parts { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 4px; max-width: 440px; }
+  .ring-parts button {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline;
+    width: 100%; padding: 13px 14px; border-radius: 10px;
+    border: 1px solid transparent;
+    transition: background-color 260ms ease, border-color 260ms ease;
+  }
+  .ring-parts button:hover { background: rgba(245,240,227,0.04); }
+  .ring-parts button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .ring-parts button.on { background: rgba(30,26,19,0.82); border-color: rgba(224,162,48,0.4); }
+  .ring-parts .n { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: var(--gold-2); }
+  .ring-parts b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.08rem; letter-spacing: -0.015em; color: var(--cream); }
+  .ring-parts small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: rgba(245,240,227,0.66); }
+  .ring-hint { margin-top: 18px; font-size: 13px; color: var(--taupe); }
+  .ring-hint i { display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--gold-1); box-shadow: 0 0 12px 2px rgba(250,206,92,0.55); animation: twinkle 3.2s ease-in-out infinite; vertical-align: middle; }
+
+  .ring-stage {
+    position: relative; aspect-ratio: 1 / 1; width: 100%;
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .ring-stage::before { /* warm pool of light the ring sits in */
+    content: ""; position: absolute; inset: 6%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(224,162,48,0.22), rgba(224,162,48,0.07) 55%, transparent 100%);
+    filter: blur(6px);
+  }
+  .ring-stage .ring-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity 900ms var(--ease-out); }
+  .ring-stage .ring-canvas.grabbing { cursor: grabbing; }
+  .ring-stage.ring-ready .ring-canvas { opacity: 1; }
+  .ring-fallback { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; border-radius: 50%; transition: opacity 600ms ease; }
+  .ring-stage.ring-ready .ring-fallback { opacity: 0; pointer-events: none; }
+  .ring-spot {
+    all: unset; position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border-radius: 50%; cursor: pointer; opacity: 0; pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+  .ring-spot::before, .ring-spot::after { content: ""; position: absolute; border-radius: 50%; }
+  .ring-spot::before { inset: 10px; background: var(--gold-1); box-shadow: 0 0 12px 3px rgba(250,206,92,0.6); }
+  .ring-spot::after { inset: 2px; border: 1px solid rgba(250,206,92,0.7); animation: spotPulse 2.4s ease-out infinite; }
+  .ring-spot.show { opacity: 1; pointer-events: auto; }
+  .ring-spot:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; opacity: 1; }
+  @keyframes spotPulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+
+  .ring-gallery {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; margin-top: clamp(48px, 7vw, 88px);
+  }
+  .ring-gallery figure { margin: 0; }
+  .ring-gallery .frame {
+    position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5;
+    background: radial-gradient(120% 90% at 50% 30%, #2A241B 0%, #1E1A13 55%, #14110C 100%);
+    border: 1px solid rgba(245,240,227,0.09);
+    transition: border-color 300ms ease;
+  }
+  .ring-gallery figure:hover .frame { border-color: rgba(224,162,48,0.45); }
+  .ring-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+  .ring-gallery figure:hover img { transform: scale(1.04); }
+  .ring-gallery figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: rgba(245,240,227,0.7); }
+  .ring-gallery figcaption b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.02rem; color: var(--cream); letter-spacing: -0.01em; }
+
+  @media (max-width: 900px) {
+    .ring-grid { grid-template-columns: 1fr; }
+    .ring-stage { order: -1; max-width: 560px; margin-inline: auto; }
+    .ring-parts { max-width: none; }
+    .ring-gallery { grid-template-columns: 1fr 1fr; }
+    .ring-gallery figure:last-child { grid-column: 1 / -1; }
+    .ring-gallery figure:last-child .frame { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 560px) {
+    .ring-gallery { grid-template-columns: 1fr; }
+    .ring-gallery figure:last-child .frame { aspect-ratio: 4 / 5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring-spot::after, .ring-hint i { animation: none; }
+  }
 </style>
 
 </head>
@@ -601,6 +687,7 @@
       <span class="wordmark">Wombi</span>
     </a>
     <div class="nav-right">
+      <a href="#ring" class="nav-link">The ring</a>
       <a href="#how" class="nav-link">How it works</a>
       <a href="/download" class="nav-link">Get the app</a>
   <a href="#waitlist" class="nav-link">Join the waitlist</a>
@@ -649,6 +736,35 @@
       <span>waiting in line</span>
     </div>
   </div>
+
+  <!-- The ring -->
+  <section class="section observe" id="ring">
+    <div class="shell ring-grid">
+      <div class="ring-copy">
+        <p class="eyebrow reveal">The ring</p>
+        <h2 class="reveal" style="--i:1">Wombi is <em>a ring.</em></h2>
+        <p class="lede reveal" style="--i:2">Stainless steel, made to wear all day. One button, one microphone and one small light. Turn it around and have a look.</p>
+        <ol class="ring-parts">
+          <li class="reveal" style="--i:3"><button type="button" data-spot="button"><span class="n">01</span><span><b>The button</b><small>Press once to start. Press again and it is saved.</small></span></button></li>
+          <li class="reveal" style="--i:4"><button type="button" data-spot="mic"><span class="n">02</span><span><b>The microphone</b><small>Speak normally. No need to hold it to your mouth.</small></span></button></li>
+          <li class="reveal" style="--i:5"><button type="button" data-spot="light"><span class="n">03</span><span><b>The light</b><small>On only while it records. When it is off, it is not listening.</small></span></button></li>
+          <li class="reveal" style="--i:6"><button type="button" data-spot="engraving"><span class="n">04</span><span><b>The mark</b><small>The kangaroo and wombi, engraved on the outside.</small></span></button></li>
+          <li class="reveal" style="--i:7"><button type="button" data-spot="inside"><span class="n">05</span><span><b>Your number</b><small>Engraved on the inside, where only you will see it.</small></span></button></li>
+        </ol>
+        <p class="ring-hint reveal" style="--i:8"><i aria-hidden="true"></i>Drag to turn it. Tap the button to try it.</p>
+      </div>
+      <div class="ring-stage reveal" style="--i:2" id="ring-stage">
+        <img class="ring-fallback" src="ring-1.webp" alt="The Wombi ring in gold" width="1000" height="1000">
+      </div>
+    </div>
+    <div class="shell">
+      <div class="ring-gallery">
+        <figure class="reveal" style="--i:1"><div class="frame"><img src="ring-1.webp" alt="The Wombi ring in gold, seen from above" width="1000" height="1250" loading="lazy"></div><figcaption><b>Made to wear</b>A smooth steel band with a polished silver lining.</figcaption></figure>
+        <figure class="reveal" style="--i:2"><div class="frame"><img src="ring-2.webp" alt="Close up of the button, the microphone and the light, lit while recording" width="1000" height="1250" loading="lazy"></div><figcaption><b>Press. Speak.</b>The light comes on while it records.</figcaption></figure>
+        <figure class="reveal" style="--i:3"><div class="frame"><img src="ring-3.webp" alt="The kangaroo and wombi engraved on the outside of the ring" width="1000" height="1250" loading="lazy"></div><figcaption><b>Yours</b>The mark outside, your number inside.</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <!-- How it works -->
   <section class="section observe" id="how">
@@ -881,6 +997,24 @@
     const u = (i / n) * 6.283 * 9.0 + gauss() * 0.02, v = Math.random() * 6.283;
     const R0 = 0.72, r0 = 0.20 + gauss() * 0.012;
     return [(R0 + r0 * Math.cos(v)) * Math.cos(u), r0 * Math.sin(v), (R0 + r0 * Math.cos(v)) * Math.sin(u)];
+  });
+
+  // the ring: a flat band with the button on its face, tipped toward you
+  addShape('ring', (i, n) => {
+    const R = 0.74, hh = 0.2, th = 0.11, k = i % 20;
+    let x, y, z;
+    if (k < 12) {        // outer face
+      const a = Math.random() * 6.283; x = R * Math.cos(a); z = R * Math.sin(a); y = (Math.random() * 2 - 1) * hh;
+    } else if (k < 16) { // inner face
+      const a = Math.random() * 6.283; x = (R - th) * Math.cos(a); z = (R - th) * Math.sin(a); y = (Math.random() * 2 - 1) * hh * 1.05;
+    } else if (k < 19) { // top and bottom rims
+      const a = Math.random() * 6.283, r = R - th * Math.random(); x = r * Math.cos(a); z = r * Math.sin(a); y = (Math.random() < 0.5 ? -1 : 1) * hh;
+    } else {             // the button
+      const a = Math.random() * 6.283, r = 0.075 * Math.sqrt(Math.random());
+      x = r * Math.cos(a); y = -0.04 + r * Math.sin(a); z = R + 0.02;
+    }
+    const tip = 0.62, c = Math.cos(tip), s = Math.sin(tip);
+    return [x + gauss() * 0.004, y * c - z * s, y * s + z * c];
   });
 
   addShape('sphere', (i, n) => {
@@ -1225,6 +1359,37 @@
   new IntersectionObserver((entries, obs) => {
     if (entries.some(e => e.isIntersecting)) { seen = true; obs.disconnect(); run(); }
   }, { threshold: 0.4 }).observe(el);
+})();
+</script>
+
+<script type="module">
+/* The ring in 3D. Loaded only when the section comes near, so the
+   first screen stays fast. Source: src/ring3d.js. */
+(() => {
+  const stage = document.getElementById('ring-stage');
+  if (!stage) return;
+  const items = [...document.querySelectorAll('.ring-parts button')];
+  const mark = (name) => items.forEach(b => b.classList.toggle('on', b.dataset.spot === name));
+  let ring = null, loading = false;
+  const load = async () => {
+    if (loading) return; loading = true;
+    try {
+      const { mountRing } = await import('./ring3d.min.js');
+      ring = await mountRing(stage, {
+        finish: 'gold', engrave: true, number: '001',
+        markSrc: document.querySelector('.brand img').src,
+        onFocus: mark,
+      });
+    } catch (e) { /* the still image stays */ }
+  };
+  new IntersectionObserver((es, obs) => {
+    if (es.some(e => e.isIntersecting)) { obs.disconnect(); load(); }
+  }, { rootMargin: '600px 0px' }).observe(stage);
+  items.forEach(b => b.addEventListener('click', async () => {
+    mark(b.dataset.spot);
+    if (!ring) await load();
+    ring && ring.focus(b.dataset.spot);
+  }));
 })();
 </script>
 
