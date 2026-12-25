@@ -1388,6 +1388,9 @@
   }, { rootMargin: '600px 0px' }).observe(stage);
   items.forEach(b => b.addEventListener('click', async () => {
     mark(b.dataset.spot);
+    // on phones the ring sits above the list: bring it into view
+    const r = stage.getBoundingClientRect();
+    if (r.bottom < 80 || r.top > innerHeight - 80) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (!ring) await load();
     ring && ring.focus(b.dataset.spot);
   }));
