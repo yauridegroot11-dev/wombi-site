@@ -12,9 +12,8 @@ import {
   MeshPhysicalMaterial, MeshStandardMaterial, CylinderGeometry, CapsuleGeometry, SphereGeometry,
   TorusGeometry, BoxGeometry, CanvasTexture, PMREMGenerator, ACESFilmicToneMapping, SRGBColorSpace,
   DoubleSide, BackSide, BufferGeometry, BufferAttribute, Points, PointsMaterial, AdditiveBlending,
-  DirectionalLight, Raycaster, Color, Quaternion,
+  DirectionalLight, Raycaster, Color, Quaternion, MeshBasicMaterial, PlaneGeometry,
 } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const TAU = Math.PI * 2;
 const R_OUT = 12.25, R_SHELL_IN = 10.95, R_LIN_IN = 9.9, R_LIN_OUT = 11.0;
@@ -75,6 +74,24 @@ function fitWrap(tex, r, hgt) {
   tex.repeat.set(rep, 1); tex.offset.set(0.5 - 0.5 * rep, 0);
 }
 
+// A small photo studio for the metal to reflect: a dark warm room, a big
+// softbox overhead, a tall strip on the left, a warm light behind on the
+// right and a low fill in front.
+function studio() {
+  const env = new Scene();
+  const room = new Mesh(new SphereGeometry(30, 32, 16), new MeshBasicMaterial({ color: new Color(0.03, 0.025, 0.018), side: BackSide }));
+  env.add(room);
+  const panel = (w, h, rgb, pos, look) => {
+    const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(...rgb), side: DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(26, 26, [3.2, 3.1, 2.9], [0, 20, 0], [0, 0, 0]);          // overhead
+  panel(8, 22, [2.2, 2.15, 2.0], [-20, 2, 4], [0, 0, 0]);         // left strip
+  panel(10, 14, [1.6, 1.2, 0.56], [18, 4, -12], [0, 0, 0]);       // warm, behind right
+  panel(16, 5, [0.7, 0.68, 0.63], [0, 1, 22], [0, 0, 0]);         // front fill
+  return env;
+}
+
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const wrapPi = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
 
@@ -102,10 +119,8 @@ export async function mountRing(stage, opts = {}) {
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 1.0;
-  const key = new DirectionalLight(0xFFE2B0, 1.6); key.position.set(-30, 50, 40); scene.add(key);
-  const rim = new DirectionalLight(0xFACE5C, 1.2); rim.position.set(40, 10, -30); scene.add(rim);
+  scene.environment = pmrem.fromScene(studio(), 0.02).texture;
+  const key = new DirectionalLight(0xFFE2B0, 0.6); key.position.set(-30, 50, 40); scene.add(key);
 
   const camera = new PerspectiveCamera(30, 1, 1, 400);
   camera.position.set(0, 14 * o.camDist + o.lookY, 62 * o.camDist); camera.lookAt(0, -0.5 + o.lookY, 0);
@@ -199,7 +214,7 @@ export async function mountRing(stage, opts = {}) {
   const pGeo = new BufferGeometry();
   pGeo.setAttribute('position', new BufferAttribute(pPos, 3));
   pGeo.setAttribute('color', new BufferAttribute(pCol, 3));
-  const pts = new Points(pGeo, new PointsMaterial({ size: 0.85, map: glowSprite(), vertexColors: true, transparent: true, depthWrite: false, blending: AdditiveBlending, sizeAttenuation: true }));
+  const pts = new Points(pGeo, new PointsMaterial({ size: 0.6, map: glowSprite(), vertexColors: true, transparent: true, depthWrite: false, blending: AdditiveBlending, sizeAttenuation: true }));
   pts.frustumCulled = false;
   scene.add(pts);
   const TINTS = [[1, 0.81, 0.36], [0.88, 0.64, 0.19], [0.96, 0.94, 0.89], [1, 0.81, 0.36]];
@@ -212,27 +227,28 @@ export async function mountRing(stage, opts = {}) {
     const n = 34, phase = Math.random() * TAU;
     for (let k = 0; k < n; k++) {
       const i = pHead; pHead = (pHead + 1) % NP;
-      const a = phase + (k / n) * TAU, sp = (6 + Math.random() * 3) * strength;
-      const ca = Math.cos(a) * 0.62, sa = Math.sin(a) * 0.62;
+      const a = phase + (k / n) * TAU, sp = (10 + Math.random() * 4) * strength;
+      const ca = Math.cos(a) * 0.9, sa = Math.sin(a) * 0.9;
       pPos[i * 3] = tmpV.x + nrm.x * 0.4; pPos[i * 3 + 1] = tmpV.y + nrm.y * 0.4; pPos[i * 3 + 2] = tmpV.z + nrm.z * 0.4;
-      pVel[i * 3]     = (nrm.x * 0.8 + t1.x * ca + t2.x * sa) * sp;
-      pVel[i * 3 + 1] = (nrm.y * 0.8 + t1.y * ca + t2.y * sa) * sp;
-      pVel[i * 3 + 2] = (nrm.z * 0.8 + t1.z * ca + t2.z * sa) * sp;
+      pVel[i * 3]     = (nrm.x * 0.6 + t1.x * ca + t2.x * sa) * sp;
+      pVel[i * 3 + 1] = (nrm.y * 0.6 + t1.y * ca + t2.y * sa) * sp;
+      pVel[i * 3 + 2] = (nrm.z * 0.6 + t1.z * ca + t2.z * sa) * sp;
       pMax[i] = pLife[i] = 2.2 + Math.random() * 1.6;
       const tc = TINTS[(Math.random() * TINTS.length) | 0];
       pTint[i * 3] = tc[0]; pTint[i * 3 + 1] = tc[1]; pTint[i * 3 + 2] = tc[2];
     }
   }
   function stepParticles(dt) {
+    const damp = Math.pow(0.4, dt);
     for (let i = 0; i < NP; i++) {
       if (pLife[i] <= 0) { pCol[i * 3] = pCol[i * 3 + 1] = pCol[i * 3 + 2] = 0; continue; }
       pLife[i] -= dt;
       const k = Math.max(0, pLife[i] / pMax[i]);
       // slow down, then rise like the sky
-      pVel[i * 3] *= 0.965; pVel[i * 3 + 2] *= 0.965; pVel[i * 3 + 1] = pVel[i * 3 + 1] * 0.965 + 5.5 * dt;
+      pVel[i * 3] *= damp; pVel[i * 3 + 2] *= damp; pVel[i * 3 + 1] = pVel[i * 3 + 1] * damp + 9 * dt;
       pPos[i * 3] += pVel[i * 3] * dt; pPos[i * 3 + 1] += pVel[i * 3 + 1] * dt; pPos[i * 3 + 2] += pVel[i * 3 + 2] * dt;
       const f = Math.min(1, (1 - k) * 8) * k;   // quick fade in, slow fade out
-      pCol[i * 3] = pTint[i * 3] * f; pCol[i * 3 + 1] = pTint[i * 3 + 1] * f; pCol[i * 3 + 2] = pTint[i * 3 + 2] * f;
+      pCol[i * 3] = pTint[i * 3] * f * 0.8; pCol[i * 3 + 1] = pTint[i * 3 + 1] * f * 0.8; pCol[i * 3 + 2] = pTint[i * 3 + 2] * f * 0.8;
     }
     pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
   }

@@ -626,7 +626,8 @@
   .ring-stage .ring-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity 900ms var(--ease-out); }
   .ring-stage .ring-canvas.grabbing { cursor: grabbing; }
   .ring-stage.ring-ready .ring-canvas { opacity: 1; }
-  .ring-fallback { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; border-radius: 50%; transition: opacity 600ms ease; }
+  .ring-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 600ms ease;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
   .ring-stage.ring-ready .ring-fallback { opacity: 0; pointer-events: none; }
   .ring-spot {
     all: unset; position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
@@ -754,7 +755,7 @@
         <p class="ring-hint reveal" style="--i:8"><i aria-hidden="true"></i>Drag to turn it. Tap the button to try it.</p>
       </div>
       <div class="ring-stage reveal" style="--i:2" id="ring-stage">
-        <img class="ring-fallback" src="ring-1.webp" alt="The Wombi ring in gold" width="1000" height="1000">
+        <img class="ring-fallback" src="ring-stage.webp" alt="The Wombi ring in gold" width="1000" height="1000">
       </div>
     </div>
     <div class="shell">
