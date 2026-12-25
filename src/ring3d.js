@@ -270,9 +270,13 @@ export async function mountRing(stage, opts = {}) {
     anim = { s0: spin, s1: spin + ds, t0: tilt, t1: toTilt, t: 0, dur: reduced ? 0.001 : dur, then };
     spinVel = 0;
   }
-  function record() {
-    if (rec) return;
-    rec = { t: 0, waveT: 0 };
+  // hold = true keeps recording until release(); otherwise a held press of REC_LEN is played
+  function record(hold = false) {
+    if (rec) { if (hold) { rec.hold = true; rec.end = Infinity; } return; }
+    rec = { t: 0, waveT: 0, hold, end: hold ? Infinity : REC_LEN };
+  }
+  function release() {
+    if (rec && rec.hold) { rec.hold = false; rec.end = Math.max(rec.t, 0.5); }
   }
 
   const FEATURES = {
@@ -300,8 +304,13 @@ export async function mountRing(stage, opts = {}) {
     for (const s of spots) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ring-spot'; b.dataset.spot = s.name;
-      b.setAttribute('aria-label', s.name === 'button' ? 'Press the button' : s.name === 'mic' ? 'The microphone' : 'The light');
-      b.addEventListener('click', () => focus(s.name));
+      b.setAttribute('aria-label', s.name === 'button' ? 'Hold the button' : s.name === 'mic' ? 'The microphone' : 'The light');
+      if (s.name === 'button') {
+        b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); idleT = 0; demoT = reduced ? Infinity : 12; record(true); o.onFocus && o.onFocus('button'); });
+        const let_go = () => release();
+        b.addEventListener('pointerup', let_go); b.addEventListener('pointercancel', let_go);
+        b.addEventListener('click', e => { if (e.detail === 0) focus(s.name); });  // keyboard
+      } else b.addEventListener('click', () => focus(s.name));
       stage.appendChild(b); markers.push({ el: b, ...s });
     }
   }
@@ -309,13 +318,23 @@ export async function mountRing(stage, opts = {}) {
   // ---------- input ----------
   const ray = new Raycaster(), ndc = new Vector2();
   if (o.interactive) {
-    let down = null, moved = 0;
+    let down = null, moved = 0, holding = false;
+    const hitsButton = e => {
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      return ray.intersectObjects([cap, dome], false).length > 0;
+    };
     canvas.addEventListener('pointerdown', e => {
       down = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; anim = null;
-      canvas.setPointerCapture(e.pointerId); canvas.classList.add('grabbing');
+      canvas.setPointerCapture(e.pointerId);
+      // holding the button records, like the real ring; anywhere else turns it
+      holding = hitsButton(e);
+      if (holding) { idleT = 0; demoT = reduced ? Infinity : 12; record(true); o.onFocus && o.onFocus('button'); }
+      else canvas.classList.add('grabbing');
     });
     canvas.addEventListener('pointermove', e => {
-      if (!down) return;
+      if (!down || holding) return;
       const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy);
       const k = 0.009;
       spin += dx * k; spinVel = dx * k * 60;
@@ -325,13 +344,8 @@ export async function mountRing(stage, opts = {}) {
     const up = e => {
       if (!down) return;
       canvas.classList.remove('grabbing');
-      if (moved < 6) { // a tap: did it land on the button?
-        const r = canvas.getBoundingClientRect();
-        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-        ray.setFromCamera(ndc, camera);
-        if (ray.intersectObjects([cap, dome], false).length) { idleT = 0; record(); o.onFocus && o.onFocus('button'); }
-      }
-      down = null;
+      if (holding) release();
+      down = null; holding = false;
     };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   }
@@ -374,10 +388,11 @@ export async function mountRing(stage, opts = {}) {
     if (rec) {
       rec.t += dt;
       const t = rec.t;
-      if (t < 0.18 || (t > REC_LEN && t < REC_LEN + 0.18)) btnPush.position.z = -0.22;
-      ledTarget = t > 0.12 && t < REC_LEN ? 0.75 + 0.25 * Math.sin(t * 9) : 0;
-      if (!reduced && t > 0.2 && t < REC_LEN) { rec.waveT -= dt; if (rec.waveT <= 0) { emitWave(); rec.waveT = 0.17; } }
-      if (t > REC_LEN + 0.3) rec = null;
+      const end = rec.end;
+      if (t < end) btnPush.position.z = -0.22;            // held down for as long as it records
+      ledTarget = t > 0.12 && t < end ? 0.75 + 0.25 * Math.sin(t * 9) : 0;
+      if (!reduced && t > 0.2 && t < end) { rec.waveT -= dt; if (rec.waveT <= 0) { emitWave(); rec.waveT = 0.17; } }
+      if (t > end + 0.3) rec = null;
     }
     ledLevel += (ledTarget - ledLevel) * Math.min(1, dt * 14);
     ledMat.emissiveIntensity = ledLevel * 3.2;
@@ -419,5 +434,5 @@ export async function mountRing(stage, opts = {}) {
   new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); (visible && !document.hidden) ? start() : stop(); }, { rootMargin: '120px 0px' }).observe(stage);
   document.addEventListener('visibilitychange', () => { (visible && !document.hidden) ? start() : stop(); });
   stage.classList.add('ring-ready');
-  return { record, focus, start, stop };
+  return { record, release, focus, start, stop };
 }
