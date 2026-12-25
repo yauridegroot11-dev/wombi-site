@@ -749,10 +749,8 @@
           <li class="reveal" style="--i:3"><button type="button" data-spot="button"><span class="n">01</span><span><b>The button</b><small>Press once to start. Press again and it is saved.</small></span></button></li>
           <li class="reveal" style="--i:4"><button type="button" data-spot="mic"><span class="n">02</span><span><b>The microphone</b><small>Speak normally. No need to hold it to your mouth.</small></span></button></li>
           <li class="reveal" style="--i:5"><button type="button" data-spot="light"><span class="n">03</span><span><b>The light</b><small>On only while it records. When it is off, it is not listening.</small></span></button></li>
-          <li class="reveal" style="--i:6"><button type="button" data-spot="engraving"><span class="n">04</span><span><b>The mark</b><small>The kangaroo and wombi, engraved on the outside.</small></span></button></li>
-          <li class="reveal" style="--i:7"><button type="button" data-spot="inside"><span class="n">05</span><span><b>Your number</b><small>Engraved on the inside, where only you will see it.</small></span></button></li>
         </ol>
-        <p class="ring-hint reveal" style="--i:8"><i aria-hidden="true"></i>Drag to turn it. Tap the button to try it.</p>
+        <p class="ring-hint reveal" style="--i:6"><i aria-hidden="true"></i>Drag to turn it. Tap the button to try it.</p>
       </div>
       <div class="ring-stage reveal" style="--i:2" id="ring-stage">
         <img class="ring-fallback" src="ring-stage.webp" alt="The Wombi ring in gold" width="1000" height="1000">
@@ -762,7 +760,7 @@
       <div class="ring-gallery">
         <figure class="reveal" style="--i:1"><div class="frame"><img src="ring-1.webp" alt="The Wombi ring in gold, seen from above" width="1000" height="1250" loading="lazy"></div><figcaption><b>Made to wear</b>A smooth steel band with a polished silver lining.</figcaption></figure>
         <figure class="reveal" style="--i:2"><div class="frame"><img src="ring-2.webp" alt="Close up of the button, the microphone and the light, lit while recording" width="1000" height="1250" loading="lazy"></div><figcaption><b>Press. Speak.</b>The light comes on while it records.</figcaption></figure>
-        <figure class="reveal" style="--i:3"><div class="frame"><img src="ring-3.webp" alt="The kangaroo and wombi engraved on the outside of the ring" width="1000" height="1250" loading="lazy"></div><figcaption><b>Yours</b>The mark outside, your number inside.</figcaption></figure>
+        <figure class="reveal" style="--i:3"><div class="frame"><img src="ring-3.webp" alt="The back of the ring, showing its polished silver lining" width="1000" height="1250" loading="lazy"></div><figcaption><b>Smooth inside</b>A polished silver lining, comfortable all day.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1371,7 +1369,7 @@
     try {
       const { mountRing } = await import('./ring3d.min.js');
       ring = await mountRing(stage, {
-        finish: 'gold', engrave: true, number: '001',
+        finish: 'gold', engrave: false,
         markSrc: document.querySelector('.brand img').src,
         onFocus: mark,
       });
