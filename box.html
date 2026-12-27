@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-box-api="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design your Wombi box</title>
+<meta name="description" content="Describe your Wombi box and see it in 3D. We print it for you.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#F5F0E3">
+<link rel="preload" href="box-builder/manifold.wasm" as="fetch" type="application/wasm" crossorigin>
+<style>
+/* VOICE  a calm workshop: describe it, turn it in your hands, keep it
+   PICTURE the real box, the one we print, on cream paper
+   COLOUR  cream #F5F0E3, ink #14110C, Wombi gold #E0A230
+   TYPE    Poppins for headings, Inter for text (the site's own faces)
+   LAYOUT  3D box on the left (top on a phone), the brief on the right */
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(email-font-poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(email-font-poppins-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(email-font-inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(email-font-inter-500.woff2) format("woff2")}
+:root{--ink:#14110C;--ink-2:#2A241B;--cream:#F5F0E3;--cream-2:#EBE2CE;--gold:#E0A230;--gold-d:#9A5A00;--taupe:#6B6154;--line:#D6CCB6;--display:"Poppins","Helvetica Neue",Arial,sans-serif;--body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 var(--body)}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px)}
+.top a.logo{font:600 20px var(--display);text-decoration:none;letter-spacing:-.01em}
+.top .tag{font-size:13px;color:var(--taupe)}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr);gap:clamp(16px,3vw,40px);padding:0 clamp(16px,4vw,40px) 48px;max-width:1240px;margin:0 auto;align-items:start}
+.stage{position:sticky;top:12px;border-radius:24px;background:radial-gradient(120% 90% at 50% 20%,#fffaf0,var(--cream-2));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+#view{display:block;width:100%;aspect-ratio:4/3;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.stage .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+.stage .bar>*{pointer-events:auto}
+.hint{font-size:13px;color:var(--taupe);background:rgba(245,240,227,.85);padding:6px 10px;border-radius:999px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--taupe);font-size:14px;transition:opacity .4s}
+.ready .loading{opacity:0;pointer-events:none}
+h1{font:600 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.02em;margin:4px 0 6px}
+.lede{color:var(--ink-2);margin:0 0 18px}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px}
+.card+.card{margin-top:14px}
+label.h,.h{display:block;font:600 14px var(--display);margin:0 0 8px}
+textarea,input[type=text]{width:100%;font:16px/1.45 var(--body);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.count{font-size:12px;color:var(--taupe);margin-left:auto}
+.b{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px var(--display);cursor:pointer}
+.b.p{background:var(--ink);color:var(--cream)}
+.b.sm{min-height:36px;padding:0 14px;font-size:13px;background:rgba(245,240,227,.9);border-color:var(--line)}
+.b:disabled{opacity:.45;cursor:default}
+.chip{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:6px 12px;font:14px var(--body);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--gold)}
+.sws{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px 5px 5px;font:13px var(--body);cursor:pointer;color:var(--ink)}
+.sw i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.small{font-size:13px;color:var(--taupe);margin:8px 0 0}
+#notes{margin:12px 0 0;padding:10px 14px 10px 30px;background:#fff6dc;border:1px solid #efd9a0;border-radius:14px;font-size:14px}
+#preview{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--cream-2);font-size:14px}
+#status{font-size:14px;color:var(--gold-d);min-height:20px}
+.busy #status::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--gold);animation:pulse 1s ease-in-out infinite;vertical-align:middle}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+#saved{background:#eef7e8;border-color:#bfe0ae}
+#code{font:600 22px var(--display);letter-spacing:.04em}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+details summary{cursor:pointer;font:500 14px var(--display)}
+@media(max-width:860px){main{grid-template-columns:1fr}.stage{position:relative;top:0}#view{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">wombi</a>
+  <span class="tag">Box builder · preview</span>
+</header>
+<main>
+  <section class="stage" aria-label="Your box in 3D">
+    <canvas id="view" aria-label="Drag to turn the box"></canvas>
+    <div class="loading">Getting your box ready…</div>
+    <div class="bar">
+      <span class="hint">Drag to turn it</span>
+      <button class="b sm" id="lid" type="button">Lift the lid</button>
+    </div>
+  </section>
+
+  <section>
+    <h1 id="title">Your Wombi box</h1>
+    <p class="lede">Describe how you want your ring box to look. We draw it in two colours, show you the real box, and print it for you on our own printer.</p>
+    <p id="preview" hidden>This is a preview: the AI isn't switched on yet, so you'll see one of our ready-made designs.</p>
+
+    <div class="card">
+      <div class="row"><label class="h" for="prompt">Describe your box</label><span class="count" id="count">0/300</span></div>
+      <textarea id="prompt" rows="3" placeholder="A night sky with a crescent moon, and little stars running around the sides"></textarea>
+      <div class="row" style="margin-top:10px"><span class="small" style="margin:0">Try:</span><span class="row" id="examples"></span></div>
+      <div class="row" style="margin-top:14px">
+        <button class="b p" id="go" type="button" data-lock>Design my box</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+      <ul id="notes" hidden></ul>
+    </div>
+
+    <div class="card" id="changeRow" hidden>
+      <label class="h" for="change">Change something</label>
+      <textarea id="change" rows="2" maxlength="300" placeholder="Make the stars bigger and leave the ends plain"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="b" id="changeGo" type="button" data-lock>Redraw</button>
+        <button class="b" id="undo" type="button" data-lock hidden>Go back</button>
+        <span class="count" id="triesLeft"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="h">Box colour</span>
+      <div class="sws" id="bodyC"></div>
+      <span class="h" style="margin-top:14px">Design colour</span>
+      <div class="sws" id="accC"></div>
+      <p class="small">Colours marked * aren't on our shelf yet.</p>
+    </div>
+
+    <div class="card">
+      <span class="h">Where the design goes</span>
+      <div class="checks">
+        <label><input type="checkbox" id="sTop" checked> Lid top</label>
+        <label><input type="checkbox" id="sLid" checked> Sides of the lid</label>
+        <label><input type="checkbox" id="sBase"> Sides of the base, under the lid</label>
+        <label><input type="checkbox" id="keepLogo" checked> Keep the Wombi kangaroo on the lid</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="h" for="name">Name inside the lid (optional)</label>
+      <input type="text" id="name" maxlength="14" placeholder="Wemby" autocomplete="off">
+      <p class="small">Printed on the little tile that clicks in under the lid.</p>
+    </div>
+
+    <div class="card">
+      <button class="b p" id="save" type="button" data-lock disabled>Save my design</button>
+      <p class="small">You'll get a code for your order. We check every design before we print it.</p>
+    </div>
+    <div class="card" id="saved" hidden>
+      <span class="h">Your design code</span>
+      <div id="code"></div>
+      <p class="small">Add this code when you order, and we'll print this box for your Wombi.</p>
+    </div>
+
+    <div class="card" id="maker" hidden>
+      <details open><summary>Maker tools</summary>
+        <div class="row" style="margin-top:12px">
+          <button class="b" id="dl3mf" type="button">Download print file (.3mf)</button>
+          <button class="b" id="dlJson" type="button">Download design</button>
+        </div>
+        <p class="small">Lid and base, with the design as a second-colour part (extruder 2). Print the insert and name tile from the packaging files.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="box-builder/box-builder.min.js"></script>
+</body>
+</html>
