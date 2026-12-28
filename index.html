@@ -587,6 +587,18 @@
     .count-live i { animation: none; }
   }
 
+  /* your data, under the ring pictures */
+  .ring-data { margin-top: clamp(48px, 7vw, 88px); padding-top: 34px; border-top: 1px solid rgba(245,240,227,0.12);
+    text-shadow: 0 1px 2px rgba(20,17,12,0.9), 0 2px 28px rgba(20,17,12,0.85); }
+  .ring-data h3 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--cream); }
+  .ring-data h3 em { font-style: normal; color: var(--gold-1); }
+  .ring-data ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .ring-data li { font-size: 15.5px; line-height: 1.55; color: rgba(245,240,227,0.7); }
+  .ring-data li b { display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; color: var(--cream); }
+  .ring-data li b::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold-2); margin-bottom: 16px; }
+  .ring-data .micro a { color: var(--gold-1); }
+  @media (max-width: 900px) { .ring-data ul { grid-template-columns: 1fr; gap: 24px; } }
+
   /* ---------- the ring ---------- */
   #ring { padding-block: clamp(72px, 10vw, 130px); }
   .ring-grid {
@@ -744,9 +756,9 @@
       <div class="ring-copy">
         <p class="eyebrow reveal">The ring</p>
         <h2 class="reveal" style="--i:1">Wombi is <em>a ring.</em></h2>
-        <p class="lede reveal" style="--i:2">Stainless steel, made to wear all day. One button, one microphone and one small light. Turn it around and have a look.</p>
+        <p class="lede reveal" style="--i:2">Stainless steel, made to wear all day. One button, one microphone and one small light.</p>
         <ol class="ring-parts">
-          <li class="reveal" style="--i:3"><button type="button" data-spot="button"><span class="n">01</span><span><b>The button</b><small>Hold it and talk. Let go and it is saved.</small></span></button></li>
+          <li class="reveal" style="--i:3"><button type="button" data-spot="button"><span class="n">01</span><span><b>The button</b><small>Hold it and talk. Let go and your recording is saved.</small></span></button></li>
           <li class="reveal" style="--i:4"><button type="button" data-spot="mic"><span class="n">02</span><span><b>The microphone</b><small>Speak normally. No need to hold it to your mouth.</small></span></button></li>
           <li class="reveal" style="--i:5"><button type="button" data-spot="light"><span class="n">03</span><span><b>The light</b><small>On only while it records. When it is off, it is not listening.</small></span></button></li>
         </ol>
@@ -774,7 +786,16 @@
       <div class="how-head">
         <p class="eyebrow reveal">How it works</p>
         <h2 class="reveal" style="--i:1">Hold. Speak. <em>Done.</em></h2>
-        <p class="lede reveal" style="--i:2">Hold the button and talk. Let go and it is saved. There is no wake word, and it is never listening unless you are holding it.</p>
+        <p class="lede reveal" style="--i:2">Hold the button and talk. Let go and your recording is saved. There is no wake word, and it is never listening unless you are holding it.</p>
+      </div>
+      <div class="ring-data">
+        <h3 class="reveal">Your data is <em>yours.</em></h3>
+        <ul>
+          <li class="reveal" style="--i:1"><b>Kept in your account</b>Your recordings and notes stay in your own Wombi account and travel over encrypted connections. Delete any of it, or all of it, whenever you like.</li>
+          <li class="reveal" style="--i:2"><b>Never sold</b>We never sell your data and never use it for ads.</li>
+          <li class="reveal" style="--i:3"><b>Never used to train AI</b>We don't train AI on what you say. Nothing goes to an AI service until you say yes in the app.</li>
+        </ul>
+        <p class="micro reveal" style="--i:4"><a href="/privacy.html">How we handle your data</a></p>
       </div>
     </div>
   </section>
