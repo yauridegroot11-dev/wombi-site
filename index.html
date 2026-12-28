@@ -592,12 +592,13 @@
     text-shadow: 0 1px 2px rgba(20,17,12,0.9), 0 2px 28px rgba(20,17,12,0.85); }
   .ring-data h3 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--cream); }
   .ring-data h3 em { font-style: normal; color: var(--gold-1); }
-  .ring-data ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .ring-data ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   .ring-data li { font-size: 15.5px; line-height: 1.55; color: rgba(245,240,227,0.7); }
   .ring-data li b { display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; color: var(--cream); }
   .ring-data li b::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold-2); margin-bottom: 16px; }
   .ring-data .micro a { color: var(--gold-1); }
-  @media (max-width: 900px) { .ring-data ul { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 1100px) { .ring-data ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .ring-data ul { grid-template-columns: 1fr; gap: 24px; } }
 
   /* ---------- the ring ---------- */
   #ring { padding-block: clamp(72px, 10vw, 130px); }
@@ -789,13 +790,14 @@
         <p class="lede reveal" style="--i:2">Hold the button and talk. Let go and your recording is saved. There is no wake word, and it is never listening unless you are holding it.</p>
       </div>
       <div class="ring-data">
-        <h3 class="reveal">Your data is <em>yours.</em></h3>
+        <h3 class="reveal">Your data is yours. <em>AI is your choice.</em></h3>
         <ul>
           <li class="reveal" style="--i:1"><b>Kept in your account</b>Your recordings and notes stay in your own Wombi account and travel over encrypted connections. Delete any of it, or all of it, whenever you like.</li>
-          <li class="reveal" style="--i:2"><b>Never sold</b>We never sell your data and never use it for ads.</li>
-          <li class="reveal" style="--i:3"><b>Never used to train AI</b>We don't train AI on what you say. Nothing goes to an AI service until you say yes in the app.</li>
+          <li class="reveal" style="--i:2"><b>AI only if you want it</b>Use Wombi just to keep your recordings safe, or turn on AI in the app to sort your ideas, find connections and connect Wombi to Claude. Nothing goes to an AI service until you say yes.</li>
+          <li class="reveal" style="--i:3"><b>Never sold</b>We never sell your data and never use it for ads.</li>
+          <li class="reveal" style="--i:4"><b>Never used to train AI</b>We don't train AI on what you say.</li>
         </ul>
-        <p class="micro reveal" style="--i:4"><a href="/privacy.html">How we handle your data</a></p>
+        <p class="micro reveal" style="--i:5"><a href="/privacy.html">How we handle your data</a></p>
       </div>
     </div>
   </section>
