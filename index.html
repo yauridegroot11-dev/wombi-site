@@ -592,13 +592,13 @@
     text-shadow: 0 1px 2px rgba(20,17,12,0.9), 0 2px 28px rgba(20,17,12,0.85); }
   .ring-data h3 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--cream); }
   .ring-data h3 em { font-style: normal; color: var(--gold-1); }
-  .ring-data ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-  .ring-data li { font-size: 15.5px; line-height: 1.55; color: rgba(245,240,227,0.7); }
-  .ring-data li b { display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; color: var(--cream); }
-  .ring-data li b::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold-2); margin-bottom: 16px; }
+    .ring-data > ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .ring-data > ul > li { font-size: 15.5px; line-height: 1.55; color: rgba(245,240,227,0.7); }
+  .ring-data > ul > li > b { display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; color: var(--cream); }
+  .ring-data > ul > li > b::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold-2); margin-bottom: 16px; }
   .ring-data .micro a { color: var(--gold-1); }
-  @media (max-width: 1100px) { .ring-data ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .ring-data ul { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 1100px) { .ring-data > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .ring-data > ul { grid-template-columns: 1fr; gap: 24px; } }
 
   .data-more { margin-top: 44px; max-width: 820px; }
   .data-more h4 { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--cream); }
@@ -612,7 +612,7 @@
   .data-row summary:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
   .data-row > div { padding: 0 2px 18px; font-size: 15.5px; line-height: 1.6; color: rgba(245,240,227,0.72); max-width: 68ch; }
   .data-row p + p { margin-top: 10px; }
-  .data-row ul { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+  .data-row ul { list-style: disc; margin: 12px 0 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 8px; }
   .data-row b { color: var(--cream); font-weight: 500; }
   .data-row a, .data-more .micro a { color: var(--gold-1); }
   .data-more .micro { margin-top: 16px; }
