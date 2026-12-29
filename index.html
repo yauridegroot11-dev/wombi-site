@@ -617,6 +617,18 @@
   .data-row a, .data-more .micro a { color: var(--gold-1); }
   .data-more .micro { margin-top: 16px; }
 
+  /* ---------- health ---------- */
+  .health-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; }
+  .health-tag { margin-top: 56px; display: inline-block; padding: 6px 12px; border: 1px solid rgba(250,206,92,0.45); border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-2); }
+  .health-soon { margin-top: 56px; max-width: 760px; padding: 26px 28px; border: 1px dashed rgba(245,240,227,0.22); border-radius: 18px; background: rgba(20,17,12,0.55); }
+  .health-soon .health-tag { margin-top: 0; }
+  .health-soon h3 { margin-top: 16px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--cream); }
+  .health-soon p:not(.health-tag) { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: rgba(245,240,227,0.7); }
+  .health-note { margin-top: 32px; max-width: 70ch; color: rgba(245,240,227,0.6); }
+  .health-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { .health-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .health-feats { grid-template-columns: 1fr; } .health-tag { margin-top: 40px; } .health-soon { padding: 22px; } }
+
   /* ---------- the ring ---------- */
   #ring { padding-block: clamp(72px, 10vw, 130px); }
   .ring-grid {
@@ -719,6 +731,7 @@
     </a>
     <div class="nav-right">
       <a href="#ring" class="nav-link">The ring</a>
+      <a href="#health" class="nav-link">Health</a>
       <a href="#how" class="nav-link">How it works</a>
       <a href="/download" class="nav-link">Get the app</a>
   <a href="#waitlist" class="nav-link">Join the waitlist</a>
@@ -795,6 +808,32 @@
     </div>
     <div class="shell">
       <p class="micro reveal" id="sizes" style="margin-top:28px">Sizes 7 to 11 (US). Not sure of yours? Pick &ldquo;Not sure yet&rdquo; at checkout and we will help you find it, or get a <a href="https://buy.stripe.com/3cI9AU9cCaqd277f3TabK08">$5 sizing kit</a> first. Questions: <a href="mailto:hello@wombi.store">hello@wombi.store</a>.</p>
+    </div>
+  </section>
+
+  <!-- Health -->
+  <section class="section observe" id="health">
+    <div class="shell">
+      <div class="work-head">
+        <p class="eyebrow reveal">Health</p>
+        <h2 class="reveal" style="--i:1">Your body, <em>night and day.</em></h2>
+        <p class="lede reveal" style="--i:2">Wear it day and night. The ring measures your heart rate, heart rate variability, blood oxygen, skin temperature and steps, and the Wombi app turns them into sleep, recovery and activity scores. Last night's sleep comes in by itself, without opening the app.</p>
+      </div>
+      <p class="health-tag reveal" style="--i:3">In the app now</p>
+      <div class="feats health-feats">
+        <div class="feat reveal" style="--i:3"><h3>Sleep</h3><p>How long you slept, your deep, light and REM sleep, and a sleep score each morning.</p></div>
+        <div class="feat reveal" style="--i:4"><h3>Recovery</h3><p>A score each morning from your HRV, resting heart rate, skin temperature and sleep, compared with your own last two weeks.</p></div>
+        <div class="feat reveal" style="--i:5"><h3>Activity and strain</h3><p>Steps, distance, active calories and your heart rate through the day, with an activity score and a strain score.</p></div>
+        <div class="feat reveal" style="--i:3"><h3>Your sleep this week</h3><p>Sleep debt, your usual bedtime and wake-up, and how regular your nights are.</p></div>
+        <div class="feat reveal" style="--i:4"><h3>Blood oxygen</h3><p>Your blood oxygen through the night, the average and the lowest.</p></div>
+        <div class="feat reveal" style="--i:5"><h3>Body age</h3><p>After 14 nights, a body age from your cardio fitness, resting heart rate, steps and sleep.</p></div>
+      </div>
+      <div class="health-soon reveal" style="--i:2">
+        <p class="health-tag">Coming soon</p>
+        <h3>Cycle tracking</h3>
+        <p>Log your period and symptoms, and see your phase and when your next period may come, read from your night temperature. It stays off until you turn it on and say yes to it, and it is never shared. It does not show a fertile window and is not birth control.</p>
+      </div>
+      <p class="micro health-note reveal" style="--i:3">Your health numbers are worked out by our own code. They are never sent to an AI company and never sold. Wombi is not a medical device. <a href="/privacy.html#health-data-policy">Our health data policy</a>.</p>
     </div>
   </section>
 
