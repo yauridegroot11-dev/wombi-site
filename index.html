@@ -629,6 +629,12 @@
   @media (max-width: 900px) { .health-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .health-feats { grid-template-columns: 1fr; } .health-tag { margin-top: 40px; } .health-soon { padding: 22px; } }
 
+  .faq { margin-top: 36px; }
+  .faq .data-row summary { font-size: 1.12rem; }
+  .faq .data-row ul { gap: 10px; }
+  .faq .data-row li b { color: var(--cream); font-weight: 600; }
+  .faq .data-row a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
   /* ---------- the ring ---------- */
   #ring { padding-block: clamp(72px, 10vw, 130px); }
   .ring-grid {
@@ -733,6 +739,7 @@
       <a href="#ring" class="nav-link">The ring</a>
       <a href="#health" class="nav-link">Health</a>
       <a href="#how" class="nav-link">How it works</a>
+      <a href="#faq" class="nav-link">FAQ</a>
       <a href="/download" class="nav-link">Get the app</a>
   <a href="#waitlist" class="nav-link">Join the waitlist</a>
       <a href="https://buy.stripe.com/28E6oI4Wm41PbHH3lbabK07" class="btn btn-sm">Pre-order</a>
@@ -951,6 +958,29 @@
       <img class="zdr-seal reveal" src="/zdr-seal.svg" width="180" height="180" alt="Zero data retention seal: AI keeps nothing, no training">
       <h2 class="reveal" style="--i:1">Zero Data Retention</h2>
       <p class="lede reveal" style="--i:2">The AI that reads your recordings and notes runs under zero data retention: it keeps nothing once it has answered, and never trains on what you say. Your pearls live in your own Wombi account, and only you decide where they go. <a href="/privacy.html#who-else">How this works</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section observe" id="faq">
+    <div class="shell">
+      <div class="work-head">
+        <p class="eyebrow reveal">FAQ</p>
+        <h2 class="reveal" style="--i:1">Good <em>questions.</em></h2>
+      </div>
+      <div class="data-more faq reveal" style="--i:2">
+        <details class="data-row"><summary>Do you sell our data?</summary><div><p>No. We never sell your data and never use it for ads. Your health numbers are never shared with insurers, employers or data brokers, and never sent to an AI company. <a href="#your-data">How we handle your data</a>.</p></div></details>
+        <details class="data-row"><summary>What health tracking does Wombi do?</summary><div><p>Wear the ring day and night and the Wombi app shows you:</p><ul>
+          <li><b>Sleep:</b> how long you slept, your deep, light and REM sleep, when you fell asleep and woke up, and a sleep score each morning.</li>
+          <li><b>Recovery:</b> a score each morning from your HRV, resting heart rate, skin temperature and sleep, compared with your own last two weeks.</li>
+          <li><b>Activity and strain:</b> steps, distance, active calories and your heart rate through the day, with an activity score and a strain score.</li>
+          <li><b>Your sleep this week:</b> sleep debt, your usual bedtime and wake-up, and how regular your nights are.</li>
+          <li><b>Blood oxygen and temperature:</b> your blood oxygen through the night, and your skin temperature compared with your normal.</li>
+          <li><b>Body age:</b> after 14 nights, a body age from your cardio fitness, resting heart rate, steps and sleep.</li>
+          <li><b>Cycle tracking, coming soon:</b> log your period and symptoms and see your phase and when your next period may come.</li>
+        </ul><p>Last night's sleep comes in by itself, without opening the app. Wombi is not a medical device.</p></div></details>
+        <details class="data-row"><summary>Is there a subscription?</summary><div><p>The ring is $159, paid once. The app's basic features are free. Advanced AI features will be paid, either by subscription or by how much you use them.</p><p>The app is free today, and you will always see the price before you pay anything, with the choice to say no.</p></div></details>
+      </div>
     </div>
   </section>
 
