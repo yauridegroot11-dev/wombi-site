@@ -622,6 +622,9 @@
   .health-tag { margin-top: 56px; display: inline-block; padding: 6px 12px; border: 1px solid rgba(250,206,92,0.45); border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-2); }
   .health-soon { margin-top: 56px; max-width: 760px; padding: 26px 28px; border: 1px dashed rgba(245,240,227,0.22); border-radius: 18px; background: rgba(20,17,12,0.55); }
   .health-soon .health-tag { margin-top: 0; }
+  .health-soon { max-width: none; }
+  .soon-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; }
+  @media (max-width: 760px) { .soon-list { grid-template-columns: 1fr; } }
   .health-soon h3 { margin-top: 16px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--cream); }
   .health-soon p:not(.health-tag) { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: rgba(245,240,227,0.7); }
   .health-note { margin-top: 32px; max-width: 70ch; color: rgba(245,240,227,0.6); }
@@ -837,8 +840,12 @@
       </div>
       <div class="health-soon reveal" style="--i:2">
         <p class="health-tag">Coming soon</p>
-        <h3>Cycle tracking</h3>
-        <p>Log your period and symptoms, and see your phase and when your next period may come, read from your night temperature. It stays off until you turn it on and say yes to it, and it is never shared. It does not show a fertile window and is not birth control.</p>
+        <ul class="soon-list">
+          <li><h3>Cycle tracking</h3><p>Log your period and symptoms, and see your phase and when your next period may come, read from your night temperature. Off until you turn it on and say yes to it, and never shared. It does not show a fertile window and is not birth control.</p></li>
+          <li><h3>Workouts</h3><p>Start a workout from the app and see your heart rate and the time you spend in each heart rate zone.</p></li>
+          <li><h3>A heads-up from your body</h3><p>A note when your night temperature and resting heart rate go up and your HRV goes down at the same time, so you can take it easy.</p></li>
+          <li><h3>Months at a glance</h3><p>Your sleep, recovery and resting heart rate over months, not just weeks.</p></li>
+        </ul>
       </div>
       <p class="micro health-note reveal" style="--i:3">Your health numbers are worked out by our own code. They are never sent to an AI company and never sold. Wombi is not a medical device. <a href="/privacy.html#health-data-policy">Our health data policy</a>.</p>
     </div>
@@ -977,7 +984,7 @@
           <li><b>Your sleep this week:</b> sleep debt, your usual bedtime and wake-up, and how regular your nights are.</li>
           <li><b>Blood oxygen and temperature:</b> your blood oxygen through the night, and your skin temperature compared with your normal.</li>
           <li><b>Body age:</b> after 14 nights, a body age from your cardio fitness, resting heart rate, steps and sleep.</li>
-          <li><b>Cycle tracking, coming soon:</b> log your period and symptoms and see your phase and when your next period may come.</li>
+          <li><b>Coming soon:</b> cycle tracking, workouts with heart rate zones, a heads-up when your temperature, resting heart rate and HRV shift together, and months of trends.</li>
         </ul><p>Last night's sleep comes in by itself, without opening the app. Wombi is not a medical device.</p></div></details>
         <details class="data-row"><summary>Is there a subscription?</summary><div><p>The ring is $159, paid once. The app's basic features are free. Advanced AI features will be paid, either by subscription or by how much you use them.</p><p>The app is free today, and you will always see the price before you pay anything, with the choice to say no.</p></div></details>
       </div>
