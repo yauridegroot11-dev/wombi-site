@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Track your Wombi</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+  :root { --ink:#14110C; --ink-2:#1E1A13; --line:#2c261b; --cream:#F5F0E3; --body:#BBB6AB; --taupe:#A3988A; --gold-1:#FACE5C; --gold-2:#E0A230; --display:"Poppins","Helvetica Neue",Arial,sans-serif; --text:"Inter",ui-sans-serif,system-ui,sans-serif; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--ink); color:var(--cream); font:16px/1.55 var(--text); }
+  a { color:var(--gold-1); } a:hover { color:var(--gold-2); }
+  main { max-width:560px; margin:0 auto; padding:24px 20px 48px; display:flex; flex-direction:column; gap:24px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .top img { display:block; width:120px; height:auto; }
+  .muted { color:var(--taupe); font-size:14px; margin:0; }
+  h1 { margin:4px 0 6px; font:600 clamp(30px,8vw,40px)/1.08 var(--display); letter-spacing:-0.5px; }
+  h2 { margin:0 0 12px; font:500 18px/1.3 var(--display); }
+  .card { background:var(--ink-2); border-radius:20px; padding:22px 18px; display:flex; flex-direction:column; gap:16px; }
+  .arc { width:100%; height:auto; display:block; }
+  .steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:0; padding:0; list-style:none; }
+  .steps li { display:flex; flex-direction:column; gap:6px; font-size:12px; line-height:1.25; color:var(--taupe); }
+  .steps li::before { content:""; height:6px; border-radius:3px; background:#3a3326; }
+  .steps li.done { color:var(--cream); } .steps li.done::before { background:var(--gold-1); }
+  .steps li.now { color:var(--gold-1); font-weight:500; } .steps li.now::before { background:var(--gold-1); }
+  .journey { list-style:none; margin:0; padding:0; }
+  .journey li { display:grid; grid-template-columns:14px 1fr; gap:14px; padding-bottom:14px; position:relative; }
+  .journey li::after { content:""; position:absolute; left:6px; top:18px; bottom:0; width:2px; background:var(--line); }
+  .journey li:last-child::after { display:none; }
+  .dot { width:10px; height:10px; border-radius:5px; margin-top:6px; background:var(--taupe); }
+  .journey li:first-child .dot { background:var(--gold-1); }
+  .journey b { display:block; font-weight:500; font-size:15px; }
+  .journey span { color:var(--taupe); font-size:13px; }
+  .wait { background:var(--cream); color:var(--ink); border-radius:20px; padding:20px 18px; display:flex; flex-direction:column; gap:10px; }
+  .wait h2 { margin:0; font-weight:600; }
+  .wait p { margin:0; font-size:15px; line-height:1.5; }
+  .btn { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; padding:12px 20px; border-radius:999px; background:var(--ink); color:var(--gold-1); text-decoration:none; font-weight:500; }
+  .btn:hover { color:var(--gold-1); opacity:.9; }
+  .btn:focus-visible, a:focus-visible { outline:2px solid var(--gold-1); outline-offset:3px; }
+  .foot { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--taupe); line-height:1.5; }
+  .note { font-size:13px; color:var(--taupe); border:1px dashed var(--line); border-radius:12px; padding:10px 12px; margin:0; }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion: no-preference) { .pulse { animation:pulse 2s ease-in-out infinite; } @keyframes pulse { 50% { opacity:.45; } } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a href="/" aria-label="Wombi, home"><img src="/email-lockup.png" width="148" height="32" alt="WOMBI"></a>
+    <p class="muted" id="order"></p>
+  </div>
+
+  <section id="loading"><p class="muted">Looking up your order…</p></section>
+
+  <section id="missing" hidden>
+    <h1>Let's find your order</h1>
+    <p class="muted">Open the link in your Wombi order email, the one that says "Follow my order". If you can't find it, write to hello@wombi.store and we'll send it again.</p>
+  </section>
+
+  <div id="found" hidden style="display:flex;flex-direction:column;gap:24px">
+    <p class="note" id="sample" hidden>This is a sample order, to show how tracking looks.</p>
+    <section>
+      <p class="muted" id="hello"></p>
+      <h1 id="headline"></h1>
+      <p class="muted" id="sub"></p>
+    </section>
+
+    <section class="card" aria-label="Where your order is">
+      <svg class="arc" viewBox="0 0 350 70" role="img" id="arc" aria-label="">
+        <path d="M20 54 C 110 4, 240 4, 330 54" fill="none" stroke="#3a3326" stroke-width="3"/>
+        <path id="arcDone" d="M20 54 C 110 4, 240 4, 330 54" fill="none" stroke="#FACE5C" stroke-width="3" pathLength="100" stroke-dasharray="0 100"/>
+        <circle cx="20" cy="54" r="6" fill="#FACE5C"/>
+        <circle cx="330" cy="54" r="6" fill="#3a3326" id="endDot"/>
+        <g id="marker"><circle r="11" fill="#14110C" stroke="#FACE5C" stroke-width="3"/><circle r="4" fill="#FACE5C" class="pulse"/></g>
+      </svg>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section aria-labelledby="jh">
+      <h2 id="jh">Journey</h2>
+      <ol class="journey" id="journey"></ol>
+    </section>
+
+    <section class="wait" id="wait" hidden>
+      <h2 id="waitTitle"></h2>
+      <p id="waitText"></p>
+      <a class="btn" href="/download.html" id="waitBtn">Get the app</a>
+    </section>
+
+    <section class="foot">
+      <span id="carrier"></span>
+      <span>We email you when it's out for delivery and when it arrives.</span>
+      <span>Questions? Write to hello@wombi.store</span>
+    </section>
+  </div>
+</main>
+<script>
+{
+  const API = 'https://lxsvgadyswifsnhcbayq.supabase.co/functions/v1/ring-track';
+  const $ = (id) => document.getElementById(id);
+  const STEPS = ['Ordered', 'Packed', 'On its way', 'Out for delivery', 'Delivered'];
+  const STEP_OF = { ordered: 0, label: 1, transit: 2, problem: 2, out_for_delivery: 3, delivered: 4, returned: 2 };
+  const ARC_OF = [0, 8, 55, 88, 100];
+
+  const day = (iso, opts) => {
+    if (!iso || isNaN(Date.parse(iso))) return '';
+    return new Date(iso).toLocaleDateString('en-US', opts || { weekday: 'long', month: 'short', day: 'numeric' });
+  };
+  const when = (iso) => {
+    if (!iso || isNaN(Date.parse(iso))) return '';
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' +
+      d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  };
+
+  function words(o) {
+    const ring = o.kind === 'ring';
+    const thing = ring ? 'ring' : 'sizing kit';
+    const eta = day(o.eta);
+    const last = (o.events || [])[0];
+    switch (o.status) {
+      case 'ordered': return [ring ? 'Your ring is reserved' : 'Your sizing kit is coming',
+        ring ? 'Every ring is checked and packed by hand in Melbourne, Florida, and ships within 30 days of your order.' : 'We post sizing kits within a few days.'];
+      case 'label': return ['Packed and ready', `Your ${thing} is packed and labeled. USPS picks it up next.`];
+      case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last.at)}${last.place ? ', ' + last.place : ''}` : 'USPS has it now.'];
+      case 'out_for_delivery': return ['Arriving today', `Your ${thing} is out for delivery${o.destination ? ' in ' + o.destination : ''}.`];
+      case 'delivered': {
+        const d = (o.events || []).find((e) => e.status === 'delivered');
+        return ['Delivered', d ? `${when(d.at)}${d.place ? ', ' + d.place : ''}` : `Your ${thing} has arrived.`];
+      }
+      case 'problem': return ['A delay on the way', "USPS reported a problem with the delivery. We've been told, and you can write to hello@wombi.store any time."];
+      case 'returned': return ['On its way back to us', "USPS is returning it to Wombi. We'll email you about getting it to you."];
+      default: return ['Your order', ''];
+    }
+  }
+
+  function draw(o, sample) {
+    $('loading').hidden = true;
+    $('found').hidden = false;
+    $('sample').hidden = !sample;
+    $('order').textContent = 'Order ' + (o.order || '') + (o.size && o.size !== 'not sure yet' ? ' · Size ' + o.size : '');
+    $('hello').textContent = o.first_name ? `Hi ${o.first_name}` : '';
+    const [h, s] = words(o);
+    $('headline').textContent = h;
+    $('sub').textContent = s;
+
+    const at = STEP_OF[o.status] ?? 0;
+    $('steps').innerHTML = '';
+    STEPS.forEach((label, i) => {
+      const li = document.createElement('li');
+      li.textContent = label;
+      if (i < at) li.className = 'done';
+      if (i === at) li.className = o.status === 'delivered' ? 'done now' : 'now';
+      if (i === at) li.setAttribute('aria-current', 'step');
+      $('steps').appendChild(li);
+    });
+
+    const pct = ARC_OF[at];
+    const path = $('arcDone');
+    path.setAttribute('stroke-dasharray', `${pct} 100`);
+    const full = path.getTotalLength();
+    const p = path.getPointAtLength(full * pct / 100);
+    $('marker').setAttribute('transform', `translate(${p.x} ${p.y})`);
+    $('endDot').setAttribute('fill', at === 4 ? '#FACE5C' : '#3a3326');
+    $('arc').setAttribute('aria-label', `${STEPS[at]}: from Melbourne, Florida${o.destination ? ' to ' + o.destination : ''}`);
+
+    const list = $('journey');
+    list.innerHTML = '';
+    const events = (o.events || []).slice();
+    if (o.ordered_at) events.push({ text: 'Order confirmed', place: null, at: o.ordered_at });
+    for (const e of events) {
+      const li = document.createElement('li');
+      const dot = document.createElement('div'); dot.className = 'dot';
+      const box = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = e.text;
+      const sp = document.createElement('span'); sp.textContent = when(e.at) + (e.place ? ' · ' + e.place : '');
+      box.append(b, sp); li.append(dot, box); list.appendChild(li);
+    }
+
+    const ring = o.kind === 'ring';
+    $('wait').hidden = false;
+    if (ring && o.status === 'delivered') {
+      $('waitTitle').textContent = 'Set up your ring';
+      $('waitText').textContent = 'Charge the ring, open the Wombi app and pair it. The card in the box has the three steps.';
+      $('waitBtn').textContent = 'Get the app';
+    } else if (ring) {
+      $('waitTitle').textContent = 'While you wait';
+      $('waitText').textContent = 'Get the Wombi app now, so your ring pairs in one tap the moment it lands.';
+      $('waitBtn').textContent = 'Get the app';
+    } else {
+      $('waitTitle').textContent = 'Finding your size';
+      $('waitText').textContent = 'Try the sizers on the finger you want to wear the ring on, for a day if you can, then pick that size when you order.';
+      $('waitBtn').textContent = 'See the ring';
+      $('waitBtn').setAttribute('href', '/');
+    }
+
+    const c = $('carrier');
+    c.textContent = '';
+    if (o.tracking_number) {
+      c.append(`${(o.carrier || 'usps').toUpperCase()}${o.service ? ' ' + o.service : ''} · ${o.tracking_number} · `);
+      const a = document.createElement('a');
+      a.href = o.carrier_url; a.rel = 'noopener'; a.textContent = 'See it on the carrier\u2019s site';
+      c.append(a);
+    } else {
+      c.textContent = 'The tracking number shows here once your order is packed.';
+    }
+  }
+
+  const SAMPLE = {
+    order: 'W-SAMPLE', kind: 'ring', first_name: 'Maya', size: '9', status: 'transit',
+    eta: '2027-01-08T20:00:00Z', carrier: 'usps', service: 'Ground Advantage',
+    tracking_number: '9400 1000 0000 0000 0000 14', carrier_url: 'https://tools.usps.com/', destination: 'Austin, TX',
+    ordered_at: '2027-01-05T19:15:00Z',
+    events: [
+      { status: 'transit', text: 'In transit to the next facility', place: 'Orlando, FL', at: '2027-01-06T21:12:00Z' },
+      { status: 'transit', text: 'Accepted at USPS origin facility', place: 'Melbourne, FL', at: '2027-01-06T14:30:00Z' },
+      { status: 'label', text: 'Checked, packed and labeled', place: 'Melbourne, FL', at: '2027-01-05T23:02:00Z' },
+    ],
+  };
+
+  const code = (new URLSearchParams(location.search).get('c') || '').trim().toLowerCase();
+  const missing = () => { $('loading').hidden = true; $('missing').hidden = false; };
+  if (code === 'sample') draw(SAMPLE, true);
+  else if (!/^[a-z0-9]{12}$/.test(code)) missing();
+  else {
+    fetch(`${API}?c=${encodeURIComponent(code)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((o) => (o && !o.error ? draw(o, false) : missing()))
+      .catch(() => { $('loading').querySelector('p').textContent = "We couldn't reach the tracking right now. Try again in a minute."; });
+  }
+}
+</script>
+</body>
+</html>
