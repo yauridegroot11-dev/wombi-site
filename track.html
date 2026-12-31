@@ -126,7 +126,7 @@
     const last = (o.events || [])[0];
     switch (o.status) {
       case 'ordered': return [ring ? 'Your ring is reserved' : 'Your sizing kit is coming',
-        ring ? 'Every ring is checked and packed by hand in Orlando, Florida, and ships within 30 days of your order.' : 'We post sizing kits within a few days.'];
+        ring ? 'Every ring is checked and packed by hand in Orlando, Florida. We email you your ship date once it is ready.' : 'We post sizing kits within a few days.'];
       case 'label': return ['Packed and ready', `Your ${thing} is packed and labeled. USPS picks it up next.`];
       case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last.at)}${last.place ? ', ' + last.place : ''}` : 'USPS has it now.'];
       case 'out_for_delivery': return ['Arriving today', `Your ${thing} is out for delivery${o.destination ? ' in ' + o.destination : ''}.`];
