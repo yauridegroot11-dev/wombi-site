@@ -6,9 +6,9 @@
 <title>Your Wombi coin</title>
 <meta name="description" content="A short game that teaches you your Wombi, from the coin in the box.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1b120c">
 <style>
 /* VOICE occasion: a short game for someone who just opened the Wombi box
@@ -323,7 +323,7 @@ function claim(){
   layer.querySelector('.bigcoin').onclick=()=>FX.saved();
   const n=S.num?fmt(S.num):'';
   setCard('Your coin',n?`You're Wombi founding member ${n}`:'Thank you',
-    `Thank you for being one of Wombi's first. Get the <b>Wombi app</b>: you claim your coin${n?' '+n:''} as you set it up.<br><small>Keep your coin safe. As Wombi grows, it will unlock things for founding members. <a href="/preorder-terms.html">What the coin is</a></small>`,
+    `Thank you for being one of Wombi's first. Get the <b>Wombi app</b>: you claim your coin${n?' '+n:''} as you set it up.<br><small>Keep your coin safe. As Wombi grows, it will unlock things for founding members. <a href="preorder-terms.html">What the coin is</a></small>`,
     (APP_STORE_URL?'<a class="b p" id="getapp">Get the Wombi app</a>':'')+'<button class="b ghost" id="again" type="button">Watch again</button>');
   if(APP_STORE_URL)$('#getapp').href=APP_STORE_URL;
   $('#again').onclick=()=>{S.seen=[];S.claim=false;save();go('hold')};
