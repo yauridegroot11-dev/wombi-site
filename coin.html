@@ -184,7 +184,7 @@ const $=s=>document.querySelector(s);
 const stage=$('#stage'),layer=$('#layer'),dev=$('#dev'),face=$('#face'),ring=$('#ring');
 const lab=$('#lab'),ttl=$('#ttl'),say=$('#say'),acts=$('#acts'),toastEl=$('#toast'),skipEl=$('#skip');
 const MORE={
-  pair:{t:'Pair it with your phone',c:'#f5a459',won:'Connected',line:'In Wombi: <b>Settings › Your Wombi › Connect your Wombi Ring</b>.'},
+  pair:{t:'Pair it with your phone',c:'#f5a459',won:'Connected',line:'In Wombi: tap your initial, then <b>Connections › Connect your Wombi Ring</b>.'},
   sleep:{t:'Sleep with it',c:'#4b6a88',won:'Good morning',line:'Wear it to bed with your phone nearby. Your night is waiting in Health.'},
   charge:{t:'Keep it charged',c:'#e2873a',won:'Charged',line:'Wombi tells you at <b>20%</b>. Pop it on the charger.'}};
 // Each coin's sticker carries its own code: /coin/CODE, ?coin=CODE or #coin=CODE.
@@ -288,7 +288,7 @@ function hold(){
     phase='done';cur={};FX.saved();light('ok',700);sp.classList.add('in');$('#tray').insertAdjacentHTML('beforeend','<i class="pearl"></i>');
     later(()=>{$('#ph2').hidden=false;$('#tray').classList.add('fly');FX.blip()},500);
     later(()=>{$('#ph2').classList.add('ok');FX.saved();S.held=true;save();
-      setCard('Saved','Saved as a pearl','That\'s it. Everything you say lands in your <b>Wombi app</b> as a pearl.','<button class="b p" id="next" type="button">Next</button>');$('#next').onclick=()=>go('more')},1300)}
+      setCard('Saved','It is in Wombi','That\'s it. Everything you say lands in your <b>Wombi app</b>.','<button class="b p" id="next" type="button">Next</button>');$('#next').onclick=()=>go('more')},1300)}
   cur={onDown(){if(phase==='wait')start()},onUp(){if(phase==='rec')stop()}};
 }
 
