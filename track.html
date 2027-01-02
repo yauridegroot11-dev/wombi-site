@@ -40,6 +40,7 @@
   .wait h2 { margin:0; font-weight:600; }
   .wait p { margin:0; font-size:15px; line-height:1.5; }
   .btn { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; padding:12px 20px; border-radius:999px; background:var(--ink); color:var(--gold-1); text-decoration:none; font-weight:500; }
+  .btn.follow { margin-top:16px; background:var(--gold-1); color:var(--ink); } .btn.follow:hover { color:var(--ink); }
   .btn:hover { color:var(--gold-1); opacity:.9; }
   .btn:focus-visible, a:focus-visible { outline:2px solid var(--gold-1); outline-offset:3px; }
   .foot { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--taupe); line-height:1.5; }
@@ -68,6 +69,7 @@
       <p class="muted" id="hello"></p>
       <h1 id="headline"></h1>
       <p class="muted" id="sub"></p>
+      <a class="btn follow" id="follow" rel="noopener" hidden>See where it is now</a>
     </section>
 
     <section class="card" aria-label="Where your order is">
@@ -94,7 +96,7 @@
 
     <section class="foot">
       <span id="carrier"></span>
-      <span>We email you when it's out for delivery and when it arrives.</span>
+      <span id="weEmail">We email you when it's out for delivery and when it arrives.</span>
       <span>Questions? Write to <a href="mailto:hello@wombi.store">hello@wombi.store</a></span>
     </section>
   </div>
@@ -123,18 +125,22 @@
     const thing = ring ? 'ring' : 'sizing kit';
     const eta = day(o.eta);
     const last = (o.events || [])[0];
+    // Older answers have no carrier name: those orders all went with USPS.
+    const by = o.carrier_name || 'USPS';
+    const By = by[0].toUpperCase() + by.slice(1);
+    const china = o.ships_from === 'China';
     switch (o.status) {
       case 'ordered': return [ring ? 'Your ring is reserved' : 'Your sizing kit is coming',
-        ring ? 'Every ring is checked and packed by hand in Orlando, Florida. We email you your ship date once it is ready.' : 'We post sizing kits within a few days.'];
-      case 'label': return ['Packed and ready', `Your ${thing} is packed and labeled. USPS picks it up next.`];
-      case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last.at)}${last.place ? ', ' + last.place : ''}` : 'USPS has it now.'];
+        ring ? `Every ring is checked and packed by hand${china ? ', and ships from China' : ' in Orlando, Florida'}. We email you your ship date once it is ready.` : 'We post sizing kits within a few days.'];
+      case 'label': return ['Packed and ready', `Your ${thing} is packed and labeled. ${By} picks it up next.`];
+      case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last.at)}${last.place ? ', ' + last.place : ''}` : `${By} has it now.`];
       case 'out_for_delivery': return ['Arriving today', `Your ${thing} is out for delivery${o.destination ? ' in ' + o.destination : ''}.`];
       case 'delivered': {
         const d = (o.events || []).find((e) => e.status === 'delivered');
         return ['Delivered', d ? `${when(d.at)}${d.place ? ', ' + d.place : ''}` : `Your ${thing} has arrived.`];
       }
-      case 'problem': return ['A delay on the way', "USPS reported a problem with the delivery. We've been told, and you can write to hello@wombi.store any time."];
-      case 'returned': return ['On its way back to us', "USPS is returning it to Wombi. We'll email you about getting it to you."];
+      case 'problem': return ['A delay on the way', `${By} reported a problem with the delivery. We've been told, and you can write to hello@wombi.store any time.`];
+      case 'returned': return ['On its way back to us', `${By} is returning it to Wombi. We'll email you about getting it to you.`];
       default: return ['Your order', ''];
     }
   }
@@ -167,7 +173,7 @@
     const p = path.getPointAtLength(full * pct / 100);
     $('marker').setAttribute('transform', `translate(${p.x} ${p.y})`);
     $('endDot').setAttribute('fill', at === 4 ? '#FACE5C' : '#3a3326');
-    $('arc').setAttribute('aria-label', `${STEPS[at]}: from Orlando, Florida${o.destination ? ' to ' + o.destination : ''}`);
+    $('arc').setAttribute('aria-label', `${STEPS[at]}: from ${o.ships_from || 'Orlando, Florida'}${o.destination ? ' to ' + o.destination : ''}`);
 
     const list = $('journey');
     list.innerHTML = '';
@@ -201,11 +207,18 @@
 
     const c = $('carrier');
     c.textContent = '';
+    // A courier whose scans do not reach us: their own page has the news.
+    $('weEmail').hidden = o.live_scans === false;
     if (o.tracking_number) {
-      c.append(`${(o.carrier || 'usps').toUpperCase()}${o.service ? ' ' + o.service : ''} · ${o.tracking_number} · `);
+      const name = !o.carrier_name || o.carrier_name === 'USPS' ? (o.carrier || 'usps').toUpperCase() : o.carrier_name === 'the courier' ? 'Tracking number' : o.carrier_name;
+      c.append(`${name}${o.service ? ' ' + o.service : ''} · ${o.tracking_number} · `);
       const a = document.createElement('a');
       a.href = o.carrier_url; a.rel = 'noopener'; a.textContent = 'See it on the carrier\u2019s site';
-      c.append(a);
+      if (o.live_scans === false) {
+        $('follow').href = o.carrier_url;
+        $('follow').hidden = false;
+        c.lastChild.textContent = c.lastChild.textContent.replace(/ · $/, '');
+      } else c.append(a);
     } else {
       c.textContent = 'The tracking number shows here once your order is packed.';
     }
