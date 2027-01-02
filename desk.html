@@ -144,7 +144,13 @@
       $('go').disabled = true;
       fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ask) })
         .then((r) => r.json())
-        .then((res) => { $('done').textContent = res.message || (res.ok ? 'Done.' : 'That did not work.'); $('go').hidden = true; })
+        .then((res) => {
+          $('go').disabled = false;
+          // No label: the page turns into the form for a number from elsewhere.
+          if (res.ask === 'tracking') { say(res.title, `${res.message} ${res.note}`); courier(res); return; }
+          $('done').textContent = res.message || (res.ok ? 'Done.' : 'That did not work.');
+          $('go').hidden = true;
+        })
         .catch(() => { $('done').textContent = 'No connection. Try again in a moment.'; $('go').disabled = false; });
     };
   }).catch(() => say('No connection', 'Try again in a moment.'));

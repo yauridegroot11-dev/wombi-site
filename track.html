@@ -95,7 +95,7 @@
     </section>
 
     <section class="foot">
-      <span id="carrier"></span>
+      <span id="number"></span>
       <span id="weEmail">We email you when it's out for delivery and when it arrives.</span>
       <span>Questions? Write to <a href="mailto:hello@wombi.store">hello@wombi.store</a></span>
     </section>
@@ -124,23 +124,19 @@
     const ring = o.kind === 'ring';
     const thing = ring ? 'ring' : 'sizing kit';
     const eta = day(o.eta);
-    const last = (o.events || [])[0];
-    // Older answers have no carrier name: those orders all went with USPS.
-    const by = o.carrier_name || 'USPS';
-    const By = by[0].toUpperCase() + by.slice(1);
-    const china = o.ships_from === 'China';
+    const last = o.updated_at || ((o.events || [])[0] || {}).at;
     switch (o.status) {
       case 'ordered': return [ring ? 'Your ring is reserved' : 'Your sizing kit is coming',
-        ring ? `Every ring is checked and packed by hand${china ? ', and ships from China' : ' in Orlando, Florida'}. We email you your ship date once it is ready.` : 'We post sizing kits within a few days.'];
-      case 'label': return ['Packed and ready', `Your ${thing} is packed and labeled. ${By} picks it up next.`];
-      case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last.at)}${last.place ? ', ' + last.place : ''}` : `${By} has it now.`];
-      case 'out_for_delivery': return ['Arriving today', `Your ${thing} is out for delivery${o.destination ? ' in ' + o.destination : ''}.`];
+        ring ? 'Every ring is checked and packed by hand. We email you your ship date once it is ready.' : 'We post sizing kits within a few days.'];
+      case 'label': return ['Packed and ready', `Your ${thing} is packed and leaves next.`];
+      case 'transit': return [eta ? `Arrives ${eta}` : 'On its way', last ? `Last update ${when(last)}` : ''];
+      case 'out_for_delivery': return ['Arriving today', `Your ${thing} is out for delivery.`];
       case 'delivered': {
         const d = (o.events || []).find((e) => e.status === 'delivered');
-        return ['Delivered', d ? `${when(d.at)}${d.place ? ', ' + d.place : ''}` : `Your ${thing} has arrived.`];
+        return ['Delivered', d ? when(d.at) : `Your ${thing} has arrived.`];
       }
-      case 'problem': return ['A delay on the way', `${By} reported a problem with the delivery. We've been told, and you can write to hello@wombi.store any time.`];
-      case 'returned': return ['On its way back to us', `${By} is returning it to Wombi. We'll email you about getting it to you.`];
+      case 'problem': return ['A delay on the way', `The delivery hit a delay. We've been told, and you can write to hello@wombi.store any time.`];
+      case 'returned': return ['On its way back to us', `Your parcel is coming back to Wombi. We'll email you about getting it to you.`];
       default: return ['Your order', ''];
     }
   }
@@ -173,18 +169,23 @@
     const p = path.getPointAtLength(full * pct / 100);
     $('marker').setAttribute('transform', `translate(${p.x} ${p.y})`);
     $('endDot').setAttribute('fill', at === 4 ? '#FACE5C' : '#3a3326');
-    $('arc').setAttribute('aria-label', `${STEPS[at]}: from ${o.ships_from || 'Orlando, Florida'}${o.destination ? ' to ' + o.destination : ''}`);
+    $('arc').setAttribute('aria-label', STEPS[at]);
 
     const list = $('journey');
     list.innerHTML = '';
-    const events = (o.events || []).slice();
-    if (o.ordered_at) events.push({ text: 'Order confirmed', place: null, at: o.ordered_at });
+    // Each step once, when it was first reached. No courier and no cities:
+    // where it passed through is not the buyer's concern.
+    const SAY = { label: 'Packed', transit: 'On its way', out_for_delivery: 'Out for delivery', delivered: 'Delivered', problem: 'A delay on the way', returned: 'On its way back to us' };
+    const seen = {};
+    for (const e of o.events || []) if (SAY[e.status] && (!seen[e.status] || Date.parse(e.at) < Date.parse(seen[e.status]))) seen[e.status] = e.at;
+    const events = Object.entries(seen).map(([k, at]) => ({ text: SAY[k], at })).sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
+    if (o.ordered_at) events.push({ text: 'Ordered', at: o.ordered_at });
     for (const e of events) {
       const li = document.createElement('li');
       const dot = document.createElement('div'); dot.className = 'dot';
       const box = document.createElement('div');
       const b = document.createElement('b'); b.textContent = e.text;
-      const sp = document.createElement('span'); sp.textContent = when(e.at) + (e.place ? ' · ' + e.place : '');
+      const sp = document.createElement('span'); sp.textContent = when(e.at);
       box.append(b, sp); li.append(dot, box); list.appendChild(li);
     }
 
@@ -205,34 +206,21 @@
       $('waitBtn').setAttribute('href', '/');
     }
 
-    const c = $('carrier');
-    c.textContent = '';
-    // A courier whose scans do not reach us: their own page has the news.
-    $('weEmail').hidden = o.live_scans === false;
-    if (o.tracking_number) {
-      const name = !o.carrier_name || o.carrier_name === 'USPS' ? (o.carrier || 'usps').toUpperCase() : o.carrier_name === 'the courier' ? 'Tracking number' : o.carrier_name;
-      c.append(`${name}${o.service ? ' ' + o.service : ''} · ${o.tracking_number} · `);
-      const a = document.createElement('a');
-      a.href = o.carrier_url; a.rel = 'noopener'; a.textContent = 'See it on the carrier\u2019s site';
-      if (o.live_scans === false) {
-        $('follow').href = o.carrier_url;
-        $('follow').hidden = false;
-        c.lastChild.textContent = c.lastChild.textContent.replace(/ · $/, '');
-      } else c.append(a);
-    } else {
-      c.textContent = 'The tracking number shows here once your order is packed.';
-    }
+    // A parcel whose news does not reach us gets a link to it instead.
+    $('weEmail').hidden = !!o.follow_url;
+    $('follow').hidden = !o.follow_url;
+    if (o.follow_url) $('follow').href = o.follow_url;
+    $('number').textContent = o.tracking_number ? `Tracking number ${o.tracking_number}` : '';
+    $('number').hidden = !o.tracking_number;
   }
 
   const SAMPLE = {
     order: 'W-SAMPLE', kind: 'ring', first_name: 'Maya', size: '9', status: 'transit',
-    eta: '2027-01-08T20:00:00Z', carrier: 'usps', service: 'Ground Advantage',
-    tracking_number: '9400 1000 0000 0000 0000 14', carrier_url: 'https://tools.usps.com/', destination: 'Austin, TX',
+    eta: '2027-01-08T20:00:00Z', tracking_number: '9400 1000 0000 0000 0000 14',
     ordered_at: '2027-01-05T19:15:00Z',
     events: [
-      { status: 'transit', text: 'In transit to the next facility', place: 'Jacksonville, FL', at: '2027-01-06T21:12:00Z' },
-      { status: 'transit', text: 'Accepted at USPS origin facility', place: 'Orlando, FL', at: '2027-01-06T14:30:00Z' },
-      { status: 'label', text: 'Checked, packed and labeled', place: 'Orlando, FL', at: '2027-01-05T23:02:00Z' },
+      { status: 'transit', at: '2027-01-06T14:30:00Z' },
+      { status: 'label', at: '2027-01-05T23:02:00Z' },
     ],
   };
 
