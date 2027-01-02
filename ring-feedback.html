@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>How is your Wombi ring?</title>
+<meta name="description" content="Two taps about your Wombi ring.">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root { --ink:#14110C; --ink-2:#1E1A13; --line:#4A4132; --cream:#F5F0E3; --body:#BBB6AB; --taupe:#A3988A; --gold-1:#FACE5C; --gold-2:#E0A230; --display:"Poppins","Helvetica Neue",Arial,sans-serif; --text:"Inter",ui-sans-serif,system-ui,sans-serif; }
+  * { box-sizing:border-box; min-width:0; }
+  html { color-scheme:dark; }
+  body { margin:0; background:var(--ink); color:var(--cream); font:16px/1.55 var(--text); }
+  a { color:var(--gold-1); }
+  main { max-width:520px; margin:0 auto; padding:24px 20px 48px; }
+  .logo { display:inline-block; margin-bottom:40px; } .logo img { display:block; width:120px; height:auto; }
+  h1 { margin:0 0 22px; font:500 clamp(26px,7vw,34px)/1.15 var(--display); letter-spacing:-0.5px; text-wrap:balance; }
+  h1:focus { outline:none; }
+  p { margin:0 0 16px; color:var(--body); }
+  .taps { display:grid; gap:10px; }
+  button { font:500 17px/1.3 var(--text); min-height:54px; padding:14px 18px; border-radius:12px; cursor:pointer; text-align:left; color:var(--cream); background:var(--ink-2); border:1px solid var(--line); }
+  button:hover { border-color:var(--gold-2); }
+  button:disabled { opacity:.6; cursor:progress; }
+  .send { margin-top:12px; text-align:center; background:var(--gold-1); border-color:var(--gold-1); color:var(--ink); font-weight:600; width:100%; }
+  :focus-visible { outline:2px solid var(--gold-1); outline-offset:3px; }
+  label { display:block; margin-bottom:10px; }
+  textarea { width:100%; min-height:110px; font:inherit; color:var(--cream); background:var(--ink-2); border:1px solid var(--line); border-radius:12px; padding:14px; resize:vertical; }
+  #msg { min-height:24px; margin-top:14px; color:#E9A98C; }
+  .foot { margin-top:48px; font-size:13px; color:var(--taupe); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" aria-label="Wombi, home"><img src="/email-lockup.png" width="148" height="32" alt=""></a>
+
+  <p id="sample" hidden>This is a sample. Nothing you tap is saved.</p>
+
+  <section id="uses" hidden>
+    <h1 tabindex="-1">How many times a day do you use your Wombi ring?</h1>
+    <div class="taps">
+      <button type="button" value="not yet">I don't use it yet</button>
+      <button type="button" value="1 to 2">1 to 2</button>
+      <button type="button" value="3 to 5">3 to 5</button>
+      <button type="button" value="more than 5">More than 5</button>
+    </div>
+  </section>
+
+  <section id="fix" hidden>
+    <h1 tabindex="-1">What should we make better first?</h1>
+    <div class="taps">
+      <button type="button" value="nothing">Nothing, it works for me</button>
+      <button type="button" value="setup">Setting it up</button>
+      <button type="button" value="fit">How it fits</button>
+      <button type="button" value="battery">The battery</button>
+      <button type="button" value="saving ideas">Saving what I say</button>
+      <button type="button" value="something else">Something else</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 tabindex="-1">Thank you. That's saved.</h1>
+    <form id="more">
+      <label for="words">Want to add something? What would make you use it more?</label>
+      <textarea id="words" maxlength="2000"></textarea>
+      <button class="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <section id="end" hidden>
+    <h1 tabindex="-1">Got it. Thank you.</h1>
+    <p>Yauri reads every answer. If something is wrong with your ring, write to <a href="mailto:hello@wombi.store">hello@wombi.store</a> and we'll sort it out.</p>
+  </section>
+
+  <section id="nolink" hidden>
+    <h1 tabindex="-1">Open this from your email</h1>
+    <p>Use the button in the email called "How is your Wombi ring?". Or write to <a href="mailto:hello@wombi.store">hello@wombi.store</a>. We read that too.</p>
+  </section>
+
+  <p id="msg" role="alert"></p>
+  <p class="foot">We use your answers only to make Wombi better. <a href="/privacy.html">Privacy</a></p>
+</main>
+
+<script>
+(() => {
+  // Each tap is saved as it is made, so leaving halfway loses nothing.
+  // ?sample=1 shows the page and saves nothing.
+  const FN = 'https://lxsvgadyswifsnhcbayq.supabase.co/functions/v1/ring-feedback';
+  const q = new URLSearchParams(location.search);
+  const code = q.get('c') || '', sample = q.has('sample');
+  const el = (id) => document.getElementById(id);
+  const answer = { c: code };
+  const show = (id, focus = true) => {
+    for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id;
+    el('msg').textContent = '';
+    if (focus) { window.scrollTo(0, 0); el(id).querySelector('h1').focus(); }
+  };
+  async function save(part, buttons, next) {
+    buttons.forEach((b) => { b.disabled = true; });
+    el('msg').textContent = '';
+    try {
+      if (!sample) {
+        const res = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...answer, ...part }) });
+        if (res.status === 404) return show('nolink');
+        if (!res.ok) throw new Error(String(res.status));
+      }
+      Object.assign(answer, part);
+      show(next);
+    } catch {
+      el('msg').textContent = "That didn't save. Check your connection and tap again.";
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  }
+  for (const [id, next] of [['uses', 'fix'], ['fix', 'done']]) {
+    const buttons = [...el(id).querySelectorAll('button')];
+    for (const b of buttons) b.addEventListener('click', () => save({ [id]: b.value }, buttons, next));
+  }
+  el('more').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const words = el('words').value.trim();
+    if (words) save({ words }, [el('more').querySelector('button')], 'end'); else show('end');
+  });
+  el('sample').hidden = !sample;
+  show(sample || /^[a-z0-9]{16}$/.test(code) ? 'uses' : 'nolink', false);
+})();
+</script>
+<noscript><p style="padding:0 20px">This page needs JavaScript. You can also write to hello@wombi.store.</p></noscript>
+</body>
+</html>
