@@ -316,15 +316,16 @@ function intro(){
   $('#numf').onsubmit=e=>{e.preventDefault();audio();const v=$('#num').value.replace(/\D/g,'').replace(/^0+/,'');if(!v){toast('Type the number on your coin');$('#num').focus();return}
     S.num=v;save();badge();FX.blip();go('hold')};
 }
-// The end: claim it in the app
+// The end: claim it in the app. The app asks for a coin only when it was opened from here
+// (wombi://coin, lib/coin-came in wombi-app), so this comes after that app version is out.
 function claim(){
   stage.classList.add('fin');S.claim=true;save();
   layer.innerHTML=`<button class="bigcoin" type="button" aria-label="Your coin">${COIN}</button><div class="serial"></div>`;serial();
   layer.querySelector('.bigcoin').onclick=()=>FX.saved();
-  const n=S.num?fmt(S.num):'';
+  const n=S.num?fmt(S.num):'',phone=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
   setCard('Your coin',n?`You're Wombi founding member ${n}`:'Thank you',
-    `Thank you for being one of Wombi's first. Get the <b>Wombi app</b>: you claim your coin${n?' '+n:''} as you set it up.<br><small>Keep your coin safe. As Wombi grows, it will unlock things for founding members. <a href="/preorder-terms.html">What the coin is</a></small>`,
-    (APP_STORE_URL?'<a class="b p" id="getapp">Get the Wombi app</a>':'')+'<button class="b ghost" id="again" type="button">Watch again</button>');
+    `Thank you for being one of Wombi's first. Get the <b>Wombi app</b>, then come back to this page${phone?'':' on your phone'} and tap <b>Claim my coin</b>.<br><small>Keep your coin safe. As Wombi grows, it will unlock things for founding members. <a href="/preorder-terms.html">What the coin is</a></small>`,
+    (APP_STORE_URL?'<a class="b p" id="getapp">Get the Wombi app</a>':'')+(phone?`<a class="b p" href="wombi://coin${S.num?'?n='+S.num:''}">Claim my coin</a>`:'')+'<button class="b ghost" id="again" type="button">Watch again</button>');
   if(APP_STORE_URL)$('#getapp').href=APP_STORE_URL;
   $('#again').onclick=()=>{S.seen=[];S.claim=false;save();go('hold')};
   later(()=>FX.saved(),300);
